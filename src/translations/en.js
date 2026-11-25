@@ -11,6 +11,7 @@ export const en = {
   // Navigation
   nav: {
     coreOperations: "Core Operations",
+    rolePortals: "Role Command",
     overview: "Overview",
     complaints: "Complaints",
     rippleExplorer: "Civic Ripple Explorer",

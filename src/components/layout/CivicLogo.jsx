@@ -28,11 +28,8 @@ export function CivicLogo({ showTagline = false, size = "default", className = "
             </svg>
           </div>
         </div>
-        {/* Live status dot */}
-        <span className="absolute -bottom-0.5 -right-0.5 flex size-2.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#14B8A6] opacity-75" />
-          <span className="relative inline-flex rounded-full size-2.5 bg-[#14B8A6] border-2 border-[#080808]" />
-        </span>
+        {/* System indicator mark */}
+        <span className="absolute -bottom-0.5 -right-0.5 inline-flex rounded-full size-2.5 bg-[#14B8A6] border-2 border-[#080808]" />
       </div>
 
       {/* Brand Typography */}

@@ -11,6 +11,7 @@ export const hi = {
   // Navigation
   nav: {
     coreOperations: "मुख्य संचालन",
+    rolePortals: "भूमिका कमान",
     overview: "अवलोकन",
     complaints: "शिकायतें",
     rippleExplorer: "सिविक रिपल एक्सप्लोरर",

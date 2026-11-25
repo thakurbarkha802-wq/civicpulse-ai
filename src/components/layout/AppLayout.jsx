@@ -11,19 +11,19 @@ export function AppLayout() {
 
   return (
     <div className="flex h-screen w-full bg-[#050505] text-[#F8FAFC] overflow-hidden antialiased">
-      {/* Desktop Persistent Pure Black Sidebar */}
-      <div className="hidden md:flex shrink-0 h-full w-72">
+      {/* Desktop Persistent Command Sidebar */}
+      <div className="hidden md:flex shrink-0 h-full w-72 z-30">
         <Sidebar className="w-full" />
       </div>
 
       {/* Main Content Pane */}
-      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#050505]">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#050505] relative">
         {/* Top Navigation Bar */}
         <TopNav />
 
-        {/* Demo Mode Persistent Notice Banner */}
+        {/* Demo Mode Notice Banner (Subtle floating warning strip) */}
         {isDemoMode && (
-          <div className="bg-[#0E0C06] border-b border-[#F59E0B]/25 px-4 sm:px-6 py-1.5 flex items-center justify-between text-[11px] text-[#FBBF24] shrink-0 select-none">
+          <div className="bg-[#0E0C06]/90 backdrop-blur-xs border-b border-[#F59E0B]/20 px-4 sm:px-6 py-1.5 flex items-center justify-between text-[11px] text-[#FBBF24] shrink-0 select-none transition-all">
             <div className="flex items-center gap-2">
               <Sparkles className="size-3.5 text-[#F59E0B] shrink-0" />
               <span>
@@ -38,7 +38,7 @@ export function AppLayout() {
         )}
 
         {/* Scrollable View Area */}
-        <main className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7 bg-[#050505] [scrollbar-width:thin] [scrollbar-color:#222222_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-[#222222] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent">
+        <main className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7 bg-[#050505] [scrollbar-width:thin] [scrollbar-color:#1F1F1F_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-[#1F1F1F] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent outline-none">
           <div className="max-w-7xl mx-auto space-y-6">
             <Outlet />
           </div>

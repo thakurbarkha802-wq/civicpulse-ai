@@ -108,7 +108,7 @@ export function TopNav() {
   const unreadCount = MOCK_NOTIFICATIONS.filter((n) => n.unread).length
 
   return (
-    <header className="h-16 border-b border-[#222222] bg-[#080808] sticky top-0 z-40 px-4 md:px-6 flex items-center justify-between gap-3 sm:gap-4 select-none">
+    <header className="h-16 border-b border-[#1C1C1C] bg-[#050505]/85 backdrop-blur-md sticky top-0 z-40 px-4 md:px-6 flex items-center justify-between gap-3 sm:gap-4 select-none transition-colors">
       {/* Left: Mobile trigger & Breadcrumbs / Title */}
       <div className="flex items-center gap-3 min-w-0 max-w-[38%] sm:max-w-[45%] md:max-w-[50%]">
         {/* Mobile Hamburger Sheet */}
@@ -118,13 +118,13 @@ export function TopNav() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-9 text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#171717]"
+                className="size-9 rounded-lg text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#121212] border border-transparent hover:border-[#222222] transition-colors cursor-pointer"
                 aria-label="Open Navigation Menu"
               >
                 <Menu className="size-5" />
               </Button>
             } />
-            <SheetContent side="left" className="p-0 w-72 sm:w-80 bg-[#080808] border-r border-[#222222]">
+            <SheetContent side="left" className="p-0 w-72 sm:w-80 bg-[#070707] border-r border-[#1C1C1C]">
               <Sidebar onNavigate={() => setMobileOpen(false)} className="w-full" />
             </SheetContent>
           </Sheet>
@@ -132,7 +132,7 @@ export function TopNav() {
 
         {/* Dynamic Breadcrumbs & Section Title */}
         <div className="flex flex-col min-w-0">
-          <span className="text-[11px] font-medium text-[#71717A] tracking-wide truncate">
+          <span className="text-[11px] font-medium text-[#71717A] tracking-normal truncate">
             {routeInfo.breadcrumb}
           </span>
           <h1 className="text-sm sm:text-base font-semibold text-[#F8FAFC] tracking-tight truncate leading-tight">
@@ -150,9 +150,9 @@ export function TopNav() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("nav.searchPlaceholder", "Search tickets, wards, ripples...")}
-            className="h-9 pl-9 pr-12 text-xs bg-[#0D0D0D] border-[#222222] text-[#F8FAFC] placeholder:text-[#52525B] rounded-lg focus-visible:ring-1 focus-visible:ring-[#0D9488]/80 focus-visible:border-[#0D9488]"
+            className="h-9 pl-9 pr-12 text-xs bg-[#0C0C0C] border-[#1F1F1F] text-[#F8FAFC] placeholder:text-[#52525B] rounded-lg focus-visible:ring-1 focus-visible:ring-[#0D9488] focus-visible:border-[#0D9488] transition-colors"
           />
-          <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-[#71717A] bg-[#171717] border border-[#222222] rounded pointer-events-none">
+          <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-[#71717A] bg-[#141414] border border-[#222222] rounded pointer-events-none">
             Ctrl+K
           </kbd>
         </div>
@@ -162,8 +162,8 @@ export function TopNav() {
 
         {/* Demo Mode Persona Switcher (Hidden in normal authenticated mode; shown only when isDemoMode is active) */}
         {isDemoMode && (
-          <div className="flex items-center gap-1.5 p-1 bg-[#0D0D0D] rounded-lg border border-[#F59E0B]/25">
-            <span className="text-[10px] font-semibold text-[#F59E0B] px-1.5 py-0.5 rounded bg-[#1F1608] border border-[#F59E0B]/20 flex items-center gap-1">
+          <div className="flex items-center gap-1.5 p-1 bg-[#0C0C0C] rounded-lg border border-[#F59E0B]/20">
+            <span className="text-[10px] font-semibold text-[#F59E0B] px-1.5 py-0.5 rounded bg-[#1F1608] border border-[#F59E0B]/25 flex items-center gap-1">
               <Sparkles className="size-3 text-[#F59E0B]" />
               <span className="hidden sm:inline">{t("auth.demoModeActive", "Demo Mode")}</span>
               <span className="sm:hidden">DEMO</span>
@@ -175,10 +175,10 @@ export function TopNav() {
                   const target = switchDemoRole("citizen")
                   navigate(target)
                 }}
-                className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors ${
+                className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
                   user?.role === "citizen"
-                    ? "bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/40 shadow-xs"
-                    : "text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#171717]"
+                    ? "bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/30 shadow-xs"
+                    : "text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#141414]"
                 }`}
                 title="Switch persona to Citizen (Sarah Jenkins)"
               >
@@ -190,10 +190,10 @@ export function TopNav() {
                   const target = switchDemoRole("officer")
                   navigate(target)
                 }}
-                className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors ${
+                className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
                   user?.role === "officer"
-                    ? "bg-[#251A0A] text-[#FBBF24] border border-[#F59E0B]/40 shadow-xs"
-                    : "text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#171717]"
+                    ? "bg-[#241707] text-[#FBBF24] border border-[#F59E0B]/30 shadow-xs"
+                    : "text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#141414]"
                 }`}
                 title="Switch persona to Officer (Officer Elena Ramos)"
               >
@@ -205,10 +205,10 @@ export function TopNav() {
                   const target = switchDemoRole("admin")
                   navigate(target)
                 }}
-                className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors ${
+                className={`px-2 py-0.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
                   user?.role === "admin"
-                    ? "bg-[#171717] text-[#2DD4BF] border border-[#0D9488]/40 shadow-xs"
-                    : "text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#171717]"
+                    ? "bg-[#141414] text-[#F8FAFC] border border-[#2A2A2A] shadow-xs"
+                    : "text-[#71717A] hover:text-[#F8FAFC] hover:bg-[#141414]"
                 }`}
                 title="Switch persona to Admin (Dr. Maya Chen)"
               >
@@ -218,7 +218,7 @@ export function TopNav() {
           </div>
         )}
 
-        <div className="h-5 w-px bg-[#222222] hidden sm:block shrink-0" />
+        <div className="h-5 w-px bg-[#1C1C1C] hidden sm:block shrink-0" />
 
         {/* Notifications Dropdown */}
         <DropdownMenu>
@@ -226,17 +226,17 @@ export function TopNav() {
             <Button
               variant="ghost"
               size="icon"
-              className="relative size-9 rounded-lg text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#121212] border border-transparent hover:border-[#222222] shrink-0"
+              className="relative size-9 rounded-lg text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#121212] border border-transparent hover:border-[#1F1F1F] transition-colors shrink-0 cursor-pointer"
               aria-label="Municipal Notifications"
             >
               <Bell className="size-4" />
               {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 size-2 bg-[#F59E0B] rounded-full ring-2 ring-[#080808]" />
+                <span className="absolute top-1.5 right-1.5 size-2 bg-[#F59E0B] rounded-full ring-2 ring-[#050505]" />
               )}
             </Button>
           } />
-          <DropdownMenuContent align="end" className="w-80 p-0 shadow-xl border border-[#222222] bg-[#0D0D0D] text-[#F8FAFC]">
-            <div className="p-3 border-b border-[#222222] flex items-center justify-between">
+          <DropdownMenuContent align="end" className="w-80 p-0 shadow-2xl border border-[#222222] bg-[#0A0A0A]/95 backdrop-blur-md text-[#F8FAFC] rounded-xl overflow-hidden">
+            <div className="p-3 border-b border-[#1A1A1A] flex items-center justify-between">
               <span className="text-xs font-semibold text-[#F8FAFC]">
                 {t("nav.civicAlerts", "Civic Alerts")}
               </span>
@@ -244,11 +244,11 @@ export function TopNav() {
                 {unreadCount} {t("nav.unread", "unread")}
               </span>
             </div>
-            <div className="max-h-72 overflow-y-auto divide-y divide-[#1A1A1A]">
+            <div className="max-h-72 overflow-y-auto divide-y divide-[#171717]">
               {MOCK_NOTIFICATIONS.map((notif) => (
                 <div
                   key={notif.id}
-                  className={`p-3 text-xs hover:bg-[#141414] transition-colors flex items-start gap-2.5 ${
+                  className={`p-3 text-xs hover:bg-[#121212] transition-colors flex items-start gap-2.5 ${
                     notif.unread ? "bg-[#0D2926]/15" : ""
                   }`}
                 >
@@ -278,9 +278,9 @@ export function TopNav() {
           <DropdownMenuTrigger render={
             <Button
               variant="ghost"
-              className="flex items-center gap-2 pl-1.5 pr-2 py-1.5 h-auto rounded-lg hover:bg-[#121212] border border-transparent hover:border-[#222222] shrink-0"
+              className="flex items-center gap-2 pl-1.5 pr-2 py-1.5 h-auto rounded-lg hover:bg-[#121212] border border-transparent hover:border-[#1F1F1F] transition-colors shrink-0 cursor-pointer"
             >
-              <Avatar className="size-8 rounded-lg border border-[#0D9488]/40 bg-[#0D2926] shrink-0">
+              <Avatar className="size-8 rounded-lg border border-[#0D9488]/30 bg-[#0D2926] shrink-0">
                 <AvatarFallback className="rounded-lg bg-[#0D2926] text-[#14B8A6] font-semibold text-xs">
                   {user?.initials || "MC"}
                 </AvatarFallback>
@@ -295,7 +295,7 @@ export function TopNav() {
               </div>
             </Button>
           } />
-          <DropdownMenuContent align="end" className="w-64 p-1.5 shadow-xl border border-[#222222] bg-[#0D0D0D] text-[#F8FAFC]">
+          <DropdownMenuContent align="end" className="w-64 p-1.5 shadow-2xl border border-[#222222] bg-[#0A0A0A]/95 backdrop-blur-md text-[#F8FAFC] rounded-xl">
             <DropdownMenuGroup>
               <DropdownMenuLabel className="font-normal p-2">
                 <div className="flex flex-col space-y-1">
@@ -314,19 +314,19 @@ export function TopNav() {
                 </div>
               </DropdownMenuLabel>
             </DropdownMenuGroup>
-            <DropdownMenuSeparator className="bg-[#1F1F1F]" />
-            <DropdownMenuItem className="text-xs text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#141414] cursor-pointer">
+            <DropdownMenuSeparator className="bg-[#1C1C1C]" />
+            <DropdownMenuItem className="text-xs text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#141414] cursor-pointer rounded-lg">
               <User className="size-3.5 mr-2 text-[#71717A]" />
               <span>{t("nav.municipalProfile", "Municipal Profile")}</span>
             </DropdownMenuItem>
-            <DropdownMenuItem className="text-xs text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#141414] cursor-pointer">
+            <DropdownMenuItem className="text-xs text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#141414] cursor-pointer rounded-lg">
               <Sliders className="size-3.5 mr-2 text-[#71717A]" />
               <span>{t("nav.dispatchParameters", "Dispatch Parameters")}</span>
             </DropdownMenuItem>
-            <DropdownMenuSeparator className="bg-[#1F1F1F]" />
+            <DropdownMenuSeparator className="bg-[#1C1C1C]" />
             <DropdownMenuItem
               onClick={handleLogout}
-              className="text-xs text-[#EF4444] hover:bg-[#EF4444]/10 cursor-pointer"
+              className="text-xs text-[#EF4444] hover:bg-[#EF4444]/10 cursor-pointer rounded-lg"
             >
               <LogOut className="size-3.5 mr-2" />
               <span>{t("nav.signOut", "Sign out")}</span>
