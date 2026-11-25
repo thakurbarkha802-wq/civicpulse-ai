@@ -32,6 +32,7 @@ import {
   updateAiRelationship,
 } from "@/data/citizenData"
 import { useLanguage } from "@/context/LanguageContext"
+import { useAuth } from "@/context/AuthContext"
 
 const DEPARTMENTS = [
   "Department of Roads & Structural Maintenance",
@@ -44,6 +45,7 @@ const DEPARTMENTS = [
 
 function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
   const { t, tStatus, tPriority, tCategory, tWard, tDepartment } = useLanguage()
+  const { user } = useAuth()
   const [status, setStatus] = useState(complaint.status)
   const [assignedDepartment, setAssignedDepartment] = useState(
     complaint.assignedDepartment || DEPARTMENTS[0]
@@ -91,7 +93,7 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
       assignedDepartment,
       priority,
       fieldInspectionRequired,
-      officerName: "Officer Elena Ramos",
+      officerName: user?.name || "Officer Elena Ramos",
     }
 
     if (newNote.trim()) {
@@ -139,15 +141,15 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
   }
 
   return (
-    <DialogContent className="w-[95vw] sm:w-[92vw] lg:w-[90vw] max-w-[1200px] max-h-[94vh] sm:max-h-[90vh] flex flex-col p-0 overflow-hidden bg-[#101010] border border-[#222222] rounded-2xl shadow-2xl">
+    <DialogContent className="w-[95vw] sm:w-[92vw] lg:w-[90vw] max-w-[1200px] max-h-[94vh] sm:max-h-[90vh] flex flex-col p-0 overflow-hidden bg-[#0A0A0A] border border-[#1C1C1C] rounded-2xl shadow-2xl">
       {/* Pinned Top Header */}
-      <div className="shrink-0 bg-[#080808] text-white p-4 sm:p-5 md:p-6 border-b border-[#222222] relative pr-12">
+      <div className="shrink-0 bg-[#080808] text-white p-4 sm:p-5 md:p-6 border-b border-[#1A1A1A] relative pr-12">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-[#14B8A6] bg-[#0D2926] px-2.5 py-0.5 rounded-full border border-[#0D9488]/30">
+            <span className="font-mono text-xs font-bold text-[#2DD4BF] bg-[#0D2926] px-2.5 py-0.5 rounded-md border border-[#0D9488]/30">
               {complaint.id}
             </span>
-            <span className="text-xs text-[#71717A]">
+            <span className="text-xs text-[#71717A] font-mono">
               {t("citizen.submittedDateLabel", "Logged:")} {complaint.submittedDate}
             </span>
           </div>
@@ -164,9 +166,9 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
         </DialogTitle>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-2 text-xs text-[#A1A1AA]">
-          <span className="text-[#14B8A6] font-semibold">{tCategory(complaint.category)}</span>
+          <span className="text-[#2DD4BF] font-semibold">{tCategory(complaint.category)}</span>
           <span>•</span>
-          <span className="flex items-center gap-1">
+          <span className="flex items-center gap-1 font-mono">
             <MapPin className="size-3.5 text-[#71717A] shrink-0" />
             <span className="text-[#F8FAFC]">{complaint.locationAddress} ({tWard(complaint.ward)})</span>
           </span>
@@ -174,16 +176,16 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
       </div>
 
       {/* Scrollable Body Content */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5 md:p-6 min-w-0">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5 md:p-6 min-w-0 bg-[#0A0A0A]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start min-w-0">
           
           {/* LEFT COLUMN: Complaint Details, Citizen Evidence & Dispatch Controls */}
           <div className="lg:col-span-6 space-y-5 min-w-0">
             {/* Citizen Statement & Photographic Upload Card */}
-            <div className="rounded-xl border border-[#222222] bg-[#141414] p-4 space-y-3.5 shadow-2xs min-w-0">
-              <div className="flex items-center justify-between border-b border-[#222222] pb-2">
+            <div className="rounded-xl border border-[#1C1C1C] bg-[#0C0C0C] p-4 space-y-3.5 shadow-2xs min-w-0">
+              <div className="flex items-center justify-between border-b border-[#1A1A1A] pb-2">
                 <h4 className="text-xs font-bold text-[#F8FAFC] uppercase tracking-wider flex items-center gap-1.5">
-                  <User className="size-3.5 text-[#14B8A6]" />
+                  <User className="size-3.5 text-[#2DD4BF]" />
                   {t("officer.triageContext", "Citizen Statement & Triage Context")}
                 </h4>
                 <span className="text-[10px] text-[#71717A] font-mono">
@@ -192,8 +194,8 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
               </div>
 
               {/* Specific Location Landmark */}
-              <div className="rounded-lg bg-[#171717] border border-[#292929] p-2.5 text-xs text-[#A1A1AA] flex items-start gap-2">
-                <MapPin className="size-3.5 text-[#14B8A6] shrink-0 mt-0.5" />
+              <div className="rounded-lg bg-[#111111] border border-[#222222] p-2.5 text-xs text-[#A1A1AA] flex items-start gap-2">
+                <MapPin className="size-3.5 text-[#2DD4BF] shrink-0 mt-0.5" />
                 <div className="min-w-0">
                   <span className="font-semibold text-[#F8FAFC] block">{t("citizen.reportedLandmark", "Reported Landmark:")}</span>
                   <span className="text-[#A1A1AA] break-words">{complaint.locationAddress}</span>
@@ -202,7 +204,7 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
 
               {/* Citizen Statement Text */}
               <div>
-                <p className="text-xs text-[#A1A1AA] bg-[#171717] border border-[#292929] rounded-lg p-3 leading-relaxed break-words">
+                <p className="text-xs text-[#A1A1AA] bg-[#111111] border border-[#222222] rounded-lg p-3 leading-relaxed break-words">
                   {complaint.description}
                 </p>
               </div>
@@ -214,7 +216,7 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
                   {t("citizen.attachedPhoto", "Citizen Photographic Upload")}
                 </h5>
                 {complaint.photoUrl ? (
-                  <div className="rounded-lg overflow-hidden border border-[#292929] max-h-48 sm:max-h-56 bg-[#171717] flex items-center justify-center">
+                  <div className="rounded-lg overflow-hidden border border-[#222222] max-h-48 sm:max-h-56 bg-[#111111] flex items-center justify-center">
                     <img
                       src={complaint.photoUrl}
                       alt="Citizen uploaded fault"
@@ -222,7 +224,7 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
                     />
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-dashed border-[#292929] h-24 flex items-center justify-center text-[11px] text-[#71717A]">
+                  <div className="rounded-lg border border-dashed border-[#222222] h-24 flex items-center justify-center text-[11px] text-[#71717A]">
                     {t("citizen.fieldPhotoHelp", "No photographic upload provided")}
                   </div>
                 )}
@@ -230,31 +232,31 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
             </div>
 
             {/* Officer Investigation Controls Form */}
-            <form onSubmit={handleSaveInvestigation} className="space-y-4 rounded-xl border border-[#222222] bg-[#141414] p-4 sm:p-5 shadow-2xs min-w-0">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-[#222222] pb-2.5">
+            <form onSubmit={handleSaveInvestigation} className="space-y-4 rounded-xl border border-[#1C1C1C] bg-[#0C0C0C] p-4 sm:p-5 shadow-2xs min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-[#1A1A1A] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="p-1 rounded bg-[#171717] border border-[#292929] text-white">
-                    <ShieldCheck className="size-3.5 text-[#14B8A6]" />
+                  <span className="p-1 rounded-md bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/30">
+                    <ShieldCheck className="size-3.5" />
                   </span>
                   <h4 className="text-xs font-bold text-[#F8FAFC] uppercase tracking-wider">
                     {t("officer.actionDispatchParams", "Officer Action & Dispatch Parameters")}
                   </h4>
                 </div>
-                <span className="text-[11px] font-medium text-[#71717A]">
-                  {t("officer.actingAsOfficer", "Acting as: Officer Elena Ramos")}
+                <span className="text-[11px] font-medium text-[#71717A] font-mono">
+                  {t("officer.actingAsPrefix", "Acting as:")} {user?.name || "Officer Elena Ramos"}
                 </span>
               </div>
 
               {errorMsg && (
-                <div className="rounded-lg bg-[#2A1215] border border-[#EF4444]/30 p-3 flex items-start gap-2 text-xs text-[#EF4444] leading-snug">
-                  <AlertCircle className="size-4 text-[#EF4444] shrink-0 mt-0.5" />
+                <div className="rounded-lg bg-[#200F0F] border border-[#EF4444]/30 p-3 flex items-start gap-2 text-xs text-[#F87171] leading-snug">
+                  <AlertCircle className="size-4 text-[#F87171] shrink-0 mt-0.5" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
               {successMsg && (
-                <div className="rounded-lg bg-[#0F291E] border border-[#22C55E]/30 p-3 flex items-center gap-2 text-xs text-[#22C55E]">
-                  <CheckCircle2 className="size-4 text-[#22C55E] shrink-0" />
+                <div className="rounded-lg bg-[#0E2316] border border-emerald-500/30 p-3 flex items-center gap-2 text-xs text-emerald-400">
+                  <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
                   <span>{successMsg}</span>
                 </div>
               )}
@@ -268,10 +270,10 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="w-full h-8.5 px-2.5 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:ring-1 focus:ring-[#0D9488]"
+                    className="w-full h-8.5 px-2.5 rounded-lg border border-[#222222] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
                   >
                     {CITIZEN_STATUSES.map((st) => (
-                      <option key={st} value={st} className="bg-[#171717] text-[#F8FAFC]">
+                      <option key={st} value={st} className="bg-[#111111] text-[#F8FAFC]">
                         {tStatus(st)}
                       </option>
                     ))}
@@ -286,10 +288,10 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
                   <select
                     value={assignedDepartment}
                     onChange={(e) => setAssignedDepartment(e.target.value)}
-                    className="w-full h-8.5 px-2 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:ring-1 focus:ring-[#0D9488] truncate"
+                    className="w-full h-8.5 px-2 rounded-lg border border-[#222222] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488] truncate"
                   >
                     {DEPARTMENTS.map((dept) => (
-                      <option key={dept} value={dept} className="bg-[#171717] text-[#F8FAFC]">
+                      <option key={dept} value={dept} className="bg-[#111111] text-[#F8FAFC]">
                         {tDepartment(dept)}
                       </option>
                     ))}
@@ -304,10 +306,10 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value)}
-                    className="w-full h-8.5 px-2.5 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:ring-1 focus:ring-[#0D9488]"
+                    className="w-full h-8.5 px-2.5 rounded-lg border border-[#222222] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
                   >
                     {CITIZEN_SEVERITIES.map((sev) => (
-                      <option key={sev} value={sev} className="bg-[#171717] text-[#F8FAFC]">
+                      <option key={sev} value={sev} className="bg-[#111111] text-[#F8FAFC]">
                         {tPriority(sev)}
                       </option>
                     ))}
@@ -316,25 +318,25 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
               </div>
 
               {/* Field Inspection Required Checkbox */}
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#171717] border border-[#292929]">
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#111111] border border-[#222222]">
                 <input
                   type="checkbox"
                   id="field-inspection"
                   checked={fieldInspectionRequired}
                   onChange={(e) => setFieldInspectionRequired(e.target.checked)}
-                  className="size-4 text-[#0D9488] rounded border-[#292929] bg-[#101010] focus:ring-[#0D9488]"
+                  className="size-4 text-[#0D9488] rounded border-[#222222] bg-[#0A0A0A] focus:ring-[#0D9488]"
                 />
                 <label htmlFor="field-inspection" className="text-xs font-semibold text-[#F8FAFC] cursor-pointer flex items-center gap-1.5 select-none">
-                  <Truck className="size-3.5 text-[#14B8A6] shrink-0" />
+                  <Truck className="size-3.5 text-[#2DD4BF] shrink-0" />
                   <span>{t("officer.dispatchFieldCrew", "Dispatch Field Inspection Required (Physical Crew Deployment)")}</span>
                 </label>
               </div>
 
               {/* Conditional Resolution Evidence Fields when setting Resolved */}
               {status === "Resolved" && (
-                <div className="rounded-xl border border-[#22C55E]/30 bg-[#0F291E]/60 p-3.5 space-y-3 text-xs min-w-0">
-                  <div className="flex items-center gap-2 text-[#22C55E] font-bold">
-                    <FileCheck className="size-4 text-[#22C55E] shrink-0" />
+                <div className="rounded-xl border border-emerald-500/30 bg-[#0E2316]/60 p-3.5 space-y-3 text-xs min-w-0">
+                  <div className="flex items-center gap-2 text-emerald-400 font-bold">
+                    <FileCheck className="size-4 text-emerald-400 shrink-0" />
                     <span>{t("officer.mandatoryEvidenceTitle", "Mandatory Physical Resolution Verification Evidence")}</span>
                   </div>
                   <p className="text-[11px] text-[#A1A1AA] leading-snug">
@@ -351,7 +353,7 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
                         value={resolutionInspector}
                         onChange={(e) => setResolutionInspector(e.target.value)}
                         placeholder={t("officer.placeholderInspector", "e.g. Inspector Marcus Vance (Badge #742)")}
-                        className="w-full h-8.5 px-2.5 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:ring-1 focus:ring-[#0D9488]"
+                        className="w-full h-8.5 px-2.5 rounded-lg border border-[#222222] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
                       />
                     </div>
 
@@ -364,7 +366,7 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
                         value={resolutionNotes}
                         onChange={(e) => setResolutionNotes(e.target.value)}
                         placeholder={t("officer.placeholderRemediation", "e.g., Water main sleeved with 12-inch collar...")}
-                        className="w-full p-2.5 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:ring-1 focus:ring-[#0D9488]"
+                        className="w-full p-2.5 rounded-lg border border-[#222222] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
                       />
                     </div>
                   </div>
@@ -381,22 +383,22 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
                   placeholder={t("officer.placeholderOfficerNote", "Record dispatch directives, contractor contact, or field crew ETA...")}
-                  className="w-full p-2.5 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] placeholder:text-[#71717A] focus:ring-1 focus:ring-[#0D9488]"
+                  className="w-full p-2.5 rounded-lg border border-[#222222] bg-[#111111] text-xs text-[#F8FAFC] placeholder:text-[#52525B] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
                 />
               </div>
 
               {/* Previous Officer Notes History */}
               {complaint.officerNotes && complaint.officerNotes.length > 0 && (
-                <div className="space-y-1.5 pt-2 border-t border-[#222222]">
-                  <span className="text-[10px] font-bold text-[#71717A] uppercase tracking-wider block">
+                <div className="space-y-1.5 pt-2 border-t border-[#1A1A1A]">
+                  <span className="text-[10px] font-bold text-[#71717A] uppercase tracking-wider block font-mono">
                     {t("officer.pastOfficerNotesTitle", "Past Officer Notes & Audit Trail")}
                   </span>
                   <div className="space-y-1.5 max-h-36 overflow-y-auto">
                     {complaint.officerNotes.map((note, i) => (
-                      <div key={i} className="text-xs bg-[#171717] p-2 rounded-lg border border-[#292929]">
+                      <div key={i} className="text-xs bg-[#111111] p-2.5 rounded-lg border border-[#222222]">
                         <div className="flex items-center justify-between text-[10px] text-[#71717A] mb-0.5">
                           <span className="font-semibold text-[#F8FAFC]">{note.officer}</span>
-                          <span>{note.date}</span>
+                          <span className="font-mono">{note.date}</span>
                         </div>
                         <p className="text-[#A1A1AA] text-[11px] leading-snug break-words">{note.note}</p>
                       </div>
@@ -406,20 +408,20 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
               )}
 
               {/* Save / Cancel Controls */}
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#222222]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#1A1A1A]">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => onOpenChange(false)}
-                  className="text-xs border-[#292929] bg-[#171717] text-[#F8FAFC] hover:bg-[#1C1C1C]"
+                  className="text-xs border-[#222222] bg-[#141414] text-[#F8FAFC] hover:bg-[#1C1C1C] rounded-lg cursor-pointer"
                 >
                   {t("common.cancel", "Cancel")}
                 </Button>
                 <Button
                   type="submit"
                   size="sm"
-                  className="text-xs bg-[#0D9488] hover:bg-[#0F766E] text-white gap-1.5"
+                  className="text-xs bg-[#0D9488] hover:bg-[#0F766E] text-white gap-1.5 rounded-lg shadow-xs cursor-pointer"
                 >
                   <Save className="size-3.5" />
                   <span>{t("officer.btnSaveUpdates", "Save Investigation Updates")}</span>
@@ -442,14 +444,14 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
       </div>
 
       {/* Pinned Modal Footer */}
-      <div className="shrink-0 p-3.5 sm:p-4 border-t border-[#222222] bg-[#0A0A0A] flex items-center justify-between">
+      <div className="shrink-0 p-3.5 sm:p-4 border-t border-[#1A1A1A] bg-[#080808] flex items-center justify-between">
         <span className="text-[11px] text-[#71717A] font-mono">
           {t("common.auditedSession", "Audited Session • Municipal Officer Portal")}
         </span>
         <Button
           size="sm"
           onClick={() => onOpenChange(false)}
-          className="text-xs border border-[#292929] bg-[#171717] hover:bg-[#1C1C1C] text-[#F8FAFC]"
+          className="text-xs border border-[#222222] bg-[#141414] hover:bg-[#1C1C1C] text-[#F8FAFC] rounded-lg cursor-pointer"
         >
           {t("common.close", "Close")}
         </Button>

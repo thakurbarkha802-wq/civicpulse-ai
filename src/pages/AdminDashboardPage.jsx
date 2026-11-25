@@ -34,6 +34,7 @@ import {
   MUNICIPAL_DEPARTMENTS,
 } from "@/data/citizenData"
 import { useLanguage } from "@/context/LanguageContext"
+import { useAuth } from "@/context/AuthContext"
 
 const SEVERITY_WEIGHT = {
   Critical: 4,
@@ -44,6 +45,7 @@ const SEVERITY_WEIGHT = {
 
 export function AdminDashboardPage() {
   const { t, tStatus, tCategory, tWard, tDepartment } = useLanguage()
+  const { user } = useAuth()
   const [complaints, setComplaints] = useState(() => getCitizenComplaints())
   const [auditLogs, setAuditLogs] = useState(() => getOfficerAuditLogs())
   const [activeTab, setActiveTab] = useState("command")
@@ -133,7 +135,7 @@ export function AdminDashboardPage() {
               {t("admin.commandBadge", "Municipal Administration Command")}
             </span>
             <span className="text-[10px] font-semibold text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/40 px-2 py-0.5 rounded-full">
-              {t("admin.adminBadge", "Dr. Maya Chen • ADM-01")}
+              {user?.name ? `${user.name} • ${user?.id?.toUpperCase() || "ADM-01"}` : t("admin.adminBadge", "Dr. Maya Chen • ADM-01")}
             </span>
           </div>
 

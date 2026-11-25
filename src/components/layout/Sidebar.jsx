@@ -36,7 +36,7 @@ const CORE_NAV_ITEMS = [
     key: "nav.rippleExplorer",
     fallback: "Civic Ripple Explorer",
     icon: Network,
-    badge: "Live",
+    badge: "Model",
     badgeColor: "teal",
     highlight: true,
   },

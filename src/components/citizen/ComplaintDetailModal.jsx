@@ -34,15 +34,15 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-0 bg-[#101010] border border-[#222222] rounded-2xl shadow-xl">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-0 bg-[#0A0A0A] border border-[#1C1C1C] rounded-2xl shadow-xl">
         {/* Header Banner */}
-        <div className="bg-[#080808] text-white p-5 md:p-6 border-b border-[#222222]">
+        <div className="bg-[#080808] text-white p-5 md:p-6 border-b border-[#1A1A1A]">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span className="font-mono text-xs font-semibold text-[#14B8A6] bg-[#0D2926] px-2.5 py-0.5 rounded-full border border-[#0D9488]/30">
+            <span className="font-mono text-xs font-semibold text-[#2DD4BF] bg-[#0D2926] px-2.5 py-0.5 rounded-md border border-[#0D9488]/30">
               {complaint.id}
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-[#71717A]">
+              <span className="text-xs text-[#71717A] font-mono">
                 {t("citizen.submittedDateLabel", "Logged:")} {complaint.submittedDate}
               </span>
               <StatusBadge status={complaint.status} />
@@ -59,7 +59,7 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
               {tCategory(complaint.category)}
             </span>
             <span>•</span>
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1 font-mono">
               <MapPin className="size-3.5 text-[#71717A]" />
               {tWard(complaint.ward)}
             </span>
@@ -70,9 +70,9 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
         <div className="p-5 md:p-6 space-y-6">
           {/* Specific Location & Description */}
           <div className="space-y-3">
-            <div className="rounded-xl bg-[#171717] border border-[#292929] p-4 text-xs space-y-2">
-              <div className="flex items-start gap-2 text-[#A1A1AA]">
-                <MapPin className="size-4 text-[#14B8A6] shrink-0 mt-0.5" />
+            <div className="rounded-xl bg-[#0E0E0E] border border-[#1C1C1C] p-4 text-xs space-y-2">
+              <div className="flex items-start gap-2.5 text-[#A1A1AA]">
+                <MapPin className="size-4 text-[#2DD4BF] shrink-0 mt-0.5" />
                 <div>
                   <span className="font-semibold text-[#F8FAFC] block">
                     {t("citizen.reportedLandmark", "Reported Landmark / Location:")}
@@ -86,7 +86,7 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
               <h4 className="text-xs font-semibold text-[#F8FAFC] uppercase tracking-wider mb-1.5">
                 {t("citizen.citizenStatement", "Citizen Statement")}
               </h4>
-              <p className="text-xs text-[#A1A1AA] leading-relaxed bg-[#171717] border border-[#292929] rounded-xl p-3.5">
+              <p className="text-xs text-[#A1A1AA] leading-relaxed bg-[#0E0E0E] border border-[#1C1C1C] rounded-xl p-3.5">
                 {complaint.description}
               </p>
             </div>
@@ -98,7 +98,7 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
                   <ImageIcon className="size-3.5 text-[#71717A]" />
                   {t("citizen.attachedPhoto", "Attached Grievance Photo")}
                 </h4>
-                <div className="rounded-xl overflow-hidden border border-[#292929] max-h-56 bg-[#171717] flex items-center justify-center">
+                <div className="rounded-xl overflow-hidden border border-[#1C1C1C] max-h-56 bg-[#0E0E0E] flex items-center justify-center">
                   <img
                     src={complaint.photoUrl}
                     alt="Citizen submitted evidence"
@@ -110,10 +110,10 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
           </div>
 
           {/* Assigned Department */}
-          <div className="rounded-xl border border-[#222222] p-4 bg-[#141414] flex items-center justify-between">
+          <div className="rounded-xl border border-[#1C1C1C] p-4 bg-[#0C0C0C] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="size-9 rounded-lg bg-[#1C1C1C] border border-[#292929] text-white flex items-center justify-center shrink-0">
-                <Building2 className="size-4 text-[#14B8A6]" />
+              <div className="size-9 rounded-xl bg-[#0D2926] border border-[#0D9488]/30 text-[#2DD4BF] flex items-center justify-center shrink-0">
+                <Building2 className="size-4 text-[#2DD4BF]" />
               </div>
               <div>
                 <span className="text-[11px] font-medium text-[#71717A] uppercase tracking-wider block">
@@ -126,7 +126,7 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
                 </span>
               </div>
             </div>
-            <span className="text-[10px] font-semibold text-[#A1A1AA] bg-[#171717] border border-[#292929] px-2 py-1 rounded-md">
+            <span className="text-[10px] font-semibold text-[#A1A1AA] bg-[#141414] border border-[#222222] px-2.5 py-1 rounded-md font-mono">
               {t("officer.colSeverity", "Priority")}: {t(`status.${complaint.priority?.toLowerCase()}`, complaint.priority || "Medium")}
             </span>
           </div>
@@ -148,21 +148,21 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
                     key={step}
                     className={`rounded-xl p-2.5 border text-center transition-all ${
                       isCurrent
-                        ? "bg-[#0D2926] border-[#0D9488] shadow-xs ring-1 ring-[#0D9488]/40 text-[#14B8A6]"
+                        ? "bg-[#0D2926] border-[#0D9488] shadow-xs text-[#2DD4BF]"
                         : isPassed
-                        ? "bg-[#171717] border-[#292929] text-[#F8FAFC]"
-                        : "bg-[#101010] border-[#222222] text-[#71717A] opacity-60"
+                        ? "bg-[#121212] border-[#222222] text-[#F8FAFC]"
+                        : "bg-[#0A0A0A] border-[#1C1C1C] text-[#52525B] opacity-60"
                     }`}
                   >
                     <div className="flex items-center justify-center mb-1">
                       {isPassed ? (
                         <CheckCircle2
                           className={`size-4 ${
-                            isCurrent ? "text-[#14B8A6]" : "text-[#22C55E]"
+                            isCurrent ? "text-[#2DD4BF]" : "text-emerald-400"
                           }`}
                         />
                       ) : (
-                        <span className="size-4 rounded-full border border-[#292929] inline-block" />
+                        <span className="size-4 rounded-full border border-[#222222] inline-block" />
                       )}
                     </div>
                     <span className="text-[11px] font-bold block">{tStatus(step)}</span>
@@ -178,7 +178,7 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
                   <div key={i} className="text-xs">
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-[#F8FAFC]">{tStatus(item.step)}</span>
-                      <span className="text-[10px] text-[#71717A]">{item.date}</span>
+                      <span className="text-[10px] text-[#71717A] font-mono">{item.date}</span>
                     </div>
                     <p className="text-[#A1A1AA] text-[11px] mt-0.5 leading-snug">
                       {item.notes}
@@ -197,15 +197,15 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
             </h4>
 
             {isResolved && complaint.resolutionEvidence ? (
-              <div className="rounded-xl border border-[#22C55E]/30 bg-[#0F291E]/50 p-4 space-y-3">
+              <div className="rounded-xl border border-emerald-500/30 bg-[#0E2316]/60 p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="size-4 text-[#22C55E]" />
-                    <span className="text-xs font-bold text-[#22C55E]">
+                    <ShieldCheck className="size-4 text-emerald-400" />
+                    <span className="text-xs font-bold text-emerald-400">
                       {t("citizen.verifiedOnSite", "Physical Resolution Verified On-Site")}
                     </span>
                   </div>
-                  <span className="text-[10px] font-medium text-[#22C55E] bg-[#143325] border border-[#22C55E]/30 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-medium text-emerald-400 bg-[#12301E] border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-mono">
                     {complaint.resolutionEvidence.date}
                   </span>
                 </div>
@@ -214,7 +214,7 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
                   {complaint.resolutionEvidence.evidenceNotes}
                 </p>
 
-                <div className="flex items-center justify-between text-[11px] text-[#A1A1AA] pt-2 border-t border-[#22C55E]/20">
+                <div className="flex items-center justify-between text-[11px] text-[#A1A1AA] pt-2 border-t border-emerald-500/20">
                   <span>{t("citizen.inspectorOfRecord", "Inspector of Record:")}</span>
                   <span className="font-semibold font-mono text-[#F8FAFC]">
                     {complaint.resolutionEvidence.verifiedBy}
@@ -222,13 +222,13 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
                 </div>
 
                 {complaint.resolutionEvidence.evidencePhoto && (
-                  <div className="mt-2 rounded-lg overflow-hidden border border-[#22C55E]/30">
+                  <div className="mt-2 rounded-lg overflow-hidden border border-emerald-500/30">
                     <img
                       src={complaint.resolutionEvidence.evidencePhoto}
                       alt="Verified on-site repair"
                       className="w-full h-44 object-cover"
                     />
-                    <div className="bg-[#143325] px-3 py-1 text-[10px] text-[#22C55E] font-medium border-t border-[#22C55E]/30">
+                    <div className="bg-[#12301E] px-3 py-1.5 text-[10px] text-emerald-400 font-medium border-t border-emerald-500/30 font-mono">
                       {t("citizen.sitePhotoNote", "Site verification photograph registered with municipal audit ID")}
                     </div>
                   </div>
@@ -252,15 +252,15 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
           {/* AI-Suggested Potential Relationships */}
           {complaint.aiRelatedComplaints && complaint.aiRelatedComplaints.length > 0 && (
             <div>
-              <div className="rounded-xl border border-[#0D9488]/30 bg-[#0D2926] p-4 space-y-2.5">
-                <div className="flex items-center gap-2 text-[#14B8A6]">
+              <div className="rounded-xl border border-[#0D9488]/30 bg-[#0A1615] p-4 space-y-2.5">
+                <div className="flex items-center gap-2 text-[#2DD4BF]">
                   <Sparkles className="size-4 text-[#14B8A6]" />
                   <span className="text-xs font-bold">
-                    {t("citizen.aiCorrelationTitle", "AI Correlation: Potential Co-Occurring Grievances")}
+                    {t("citizen.aiCorrelationTitle", "Heuristic Correlation: Potential Co-Occurring Grievances")}
                   </span>
                 </div>
 
-                <div className="text-[10px] text-[#14B8A6] bg-[#101010]/70 p-2 rounded-lg border border-[#0D9488]/30 leading-snug">
+                <div className="text-[10px] text-[#2DD4BF] bg-[#080808]/80 p-2 rounded-lg border border-[#0D9488]/30 leading-snug">
                   {t("citizen.aiCorrelationNotice", "Notice: These are AI-suggested geospatial and utility correlations based on proximity. They represent potential systemic relationships, not proven causation.")}
                 </div>
 
@@ -268,13 +268,13 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
                   {complaint.aiRelatedComplaints.map((item, idx) => (
                     <div
                       key={idx}
-                      className="bg-[#171717] rounded-lg p-2.5 border border-[#292929] text-xs space-y-1"
+                      className="bg-[#0C0C0C] rounded-lg p-2.5 border border-[#1C1C1C] text-xs space-y-1"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-[#F8FAFC] text-xs">
                           {item.title}
                         </span>
-                        <span className="font-mono text-[10px] text-[#14B8A6] bg-[#0D2926] border border-[#0D9488]/30 px-1.5 py-0.5 rounded">
+                        <span className="font-mono text-[10px] text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/30 px-1.5 py-0.5 rounded">
                           {item.proximity}
                         </span>
                       </div>
@@ -290,11 +290,11 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-[#222222] bg-[#0A0A0A] flex items-center justify-end">
+        <div className="p-4 border-t border-[#1A1A1A] bg-[#080808] flex items-center justify-end">
           <Button
             size="sm"
             onClick={() => onOpenChange(false)}
-            className="text-xs border border-[#292929] bg-[#171717] hover:bg-[#1C1C1C] text-[#F8FAFC]"
+            className="text-xs border border-[#222222] bg-[#121212] hover:bg-[#1A1A1A] text-[#F8FAFC] rounded-lg cursor-pointer"
           >
             {t("common.close", "Close Details")}
           </Button>

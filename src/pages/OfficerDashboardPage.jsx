@@ -20,9 +20,11 @@ import {
   getOfficerAuditLogs,
 } from "@/data/citizenData"
 import { useLanguage } from "@/context/LanguageContext"
+import { useAuth } from "@/context/AuthContext"
 
 export function OfficerDashboardPage() {
   const { t } = useLanguage()
+  const { user } = useAuth()
   const [complaints, setComplaints] = useState(() => getCitizenComplaints())
   const [selectedComplaint, setSelectedComplaint] = useState(null)
   const [investigationOpen, setInvestigationOpen] = useState(false)
@@ -61,21 +63,23 @@ export function OfficerDashboardPage() {
   return (
     <div className="space-y-6">
       {/* Officer Command Centre Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#0A0A0A] p-5 md:p-6 rounded-2xl border border-[#222222] shadow-xs">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="p-1 rounded bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/40">
-              <ShieldAlert className="size-3.5 text-[#2DD4BF]" />
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#0A0A0A]/90 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-[#1C1C1C] shadow-xs">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="p-1 rounded-md bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/30">
+              <ShieldAlert className="size-3.5" />
             </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#14B8A6]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#2DD4BF]">
               {t("officer.commandBadge", "Officer Command Centre")}
             </span>
-            <span className="text-[10px] font-semibold text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/40 px-2 py-0.5 rounded-full">
-              {t("officer.badgeNumber", "Officer Elena Ramos • Badge #OP-4412")}
+            <span className="text-[10px] font-semibold text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded-md font-mono">
+              {user?.badgeNumber
+                ? `${user.name} • Badge #${user.badgeNumber}`
+                : `${user?.name || "Officer Elena Ramos"} • ${user?.designation || "Senior Triage Officer"}`}
             </span>
           </div>
 
-          <h2 className="text-xl md:text-2xl font-bold text-[#F8FAFC] tracking-tight mt-0.5">
+          <h2 className="text-xl md:text-2xl font-bold text-[#F8FAFC] tracking-tight">
             {t("officer.headerTitle", "Municipal Investigation & Dispatch Terminal")}
           </h2>
           <p className="text-xs md:text-sm text-[#A1A1AA] max-w-2xl leading-relaxed">
@@ -92,9 +96,9 @@ export function OfficerDashboardPage() {
             render={
               <Link
                 to="/citizen"
-                className="text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC] bg-[#101010] hover:bg-[#171717] border-[#292929] gap-1.5 inline-flex items-center px-3.5 py-1.5 rounded-lg"
+                className="text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC] bg-[#111111] hover:bg-[#181818] border-[#222222] hover:border-[#2E2E2E] gap-1.5 inline-flex items-center px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer"
               >
-                <UserCheck className="size-3.5 text-[#14B8A6]" />
+                <UserCheck className="size-3.5 text-[#2DD4BF]" />
                 <span>{t("officer.btnCitizenView", "Citizen View")}</span>
               </Link>
             }
@@ -107,7 +111,7 @@ export function OfficerDashboardPage() {
             render={
               <Link
                 to="/"
-                className="text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC] bg-[#101010] hover:bg-[#171717] border-[#292929] gap-1.5 inline-flex items-center px-3.5 py-1.5 rounded-lg"
+                className="text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC] bg-[#111111] hover:bg-[#181818] border-[#222222] hover:border-[#2E2E2E] gap-1.5 inline-flex items-center px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer"
               >
                 <LayoutDashboard className="size-3.5 text-[#71717A]" />
                 <span>{t("nav.overview", "Executive Overview")}</span>
@@ -118,19 +122,19 @@ export function OfficerDashboardPage() {
       </div>
 
       {/* 4 Officer Operational KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
         {/* Critical & High Priority */}
-        <Card className="bg-[#0A0A0A] border border-[#222222] shadow-xs hover:border-[#333333] transition-all">
+        <Card className="bg-[#0A0A0A] border border-[#1C1C1C] hover:border-[#282828] shadow-xs transition-all">
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#71717A] uppercase tracking-wider">
+              <span className="text-[11px] font-medium text-[#71717A] uppercase tracking-wider">
                 {t("officer.kpiCritical", "Critical & High")}
               </span>
-              <span className="p-1.5 rounded-lg bg-[#200F0F] text-[#F87171]">
+              <span className="p-1.5 rounded-lg bg-[#200F0F] text-[#F87171] border border-[#EF4444]/25">
                 <AlertTriangle className="size-4" />
               </span>
             </div>
-            <div className="mt-2 text-2xl font-bold text-[#F87171]">
+            <div className="mt-2 text-2xl font-bold text-[#F87171] font-mono">
               {metrics.critical}
             </div>
             <p className="text-[11px] text-[#A1A1AA] mt-1">
@@ -140,17 +144,17 @@ export function OfficerDashboardPage() {
         </Card>
 
         {/* Awaiting Investigation */}
-        <Card className="bg-[#0A0A0A] border border-[#222222] shadow-xs hover:border-[#333333] transition-all">
+        <Card className="bg-[#0A0A0A] border border-[#1C1C1C] hover:border-[#282828] shadow-xs transition-all">
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#71717A] uppercase tracking-wider">
+              <span className="text-[11px] font-medium text-[#71717A] uppercase tracking-wider">
                 {t("officer.kpiAwaiting", "Awaiting Triage")}
               </span>
-              <span className="p-1.5 rounded-lg bg-[#251A0A] text-[#F59E0B]">
+              <span className="p-1.5 rounded-lg bg-[#251A0A]/70 text-[#F59E0B] border border-[#F59E0B]/20">
                 <Clock className="size-4" />
               </span>
             </div>
-            <div className="mt-2 text-2xl font-bold text-[#FBBF24]">
+            <div className="mt-2 text-2xl font-bold text-[#FBBF24] font-mono">
               {metrics.awaiting}
             </div>
             <p className="text-[11px] text-[#A1A1AA] mt-1">
@@ -160,41 +164,41 @@ export function OfficerDashboardPage() {
         </Card>
 
         {/* Currently in Handling */}
-        <Card className="bg-[#0A0A0A] border border-[#222222] shadow-xs hover:border-[#333333] transition-all">
+        <Card className="bg-[#0A0A0A] border border-[#1C1C1C] hover:border-[#282828] shadow-xs transition-all">
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#71717A] uppercase tracking-wider">
-                {t("officer.kpiInHandling", "In Handling")}
+              <span className="text-[11px] font-medium text-[#71717A] uppercase tracking-wider">
+                {t("officer.kpiInHandling", "In Active Triage")}
               </span>
-              <span className="p-1.5 rounded-lg bg-[#141414] text-[#14B8A6]">
+              <span className="p-1.5 rounded-lg bg-[#141414] text-[#2DD4BF] border border-[#222222]">
                 <Activity className="size-4" />
               </span>
             </div>
-            <div className="mt-2 text-2xl font-bold text-[#14B8A6]">
+            <div className="mt-2 text-2xl font-bold text-[#2DD4BF] font-mono">
               {metrics.inHandling}
             </div>
             <p className="text-[11px] text-[#A1A1AA] mt-1">
-              {t("officer.kpiInHandlingSub", "Active field crew interventions")}
+              {t("officer.kpiInHandlingSub", "Complaints in handling workflow (Demo)")}
             </p>
           </CardContent>
         </Card>
 
         {/* Verified Resolved */}
-        <Card className="bg-[#0A0A0A] border border-[#222222] shadow-xs hover:border-[#333333] transition-all">
+        <Card className="bg-[#0A0A0A] border border-[#1C1C1C] hover:border-[#282828] shadow-xs transition-all">
           <CardContent className="p-4 sm:p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#71717A] uppercase tracking-wider">
-                {t("officer.kpiResolved", "Evidence Verified")}
+              <span className="text-[11px] font-medium text-[#71717A] uppercase tracking-wider">
+                {t("officer.kpiResolved", "Resolved Records")}
               </span>
-              <span className="p-1.5 rounded-lg bg-[#0E2316] text-emerald-400">
+              <span className="p-1.5 rounded-lg bg-[#0E2316]/70 text-emerald-400 border border-emerald-500/20">
                 <CheckCircle2 className="size-4" />
               </span>
             </div>
-            <div className="mt-2 text-2xl font-bold text-emerald-400">
+            <div className="mt-2 text-2xl font-bold text-emerald-400 font-mono">
               {metrics.resolved}
             </div>
             <p className="text-[11px] text-[#A1A1AA] mt-1">
-              {t("officer.kpiResolvedSub", "Completed and inspected")}
+              {t("officer.kpiResolvedSub", "Closed cases in demo database")}
             </p>
           </CardContent>
         </Card>
@@ -215,32 +219,32 @@ export function OfficerDashboardPage() {
 
       {/* Recent Officer Action Audit Log */}
       {auditLogs.length > 0 && (
-        <Card className="bg-[#101010] border border-[#222222] shadow-xs">
-          <CardHeader className="p-4 sm:p-5 border-b border-[#222222] pb-3">
+        <Card className="bg-[#0A0A0A] border border-[#1C1C1C] rounded-2xl shadow-xs">
+          <CardHeader className="p-4 sm:p-5 border-b border-[#1A1A1A] pb-3 bg-[#080808]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="p-1 rounded bg-[#1C1C1C] text-[#F8FAFC]">
-                  <History className="size-4 text-[#F59E0B]" />
+                <span className="p-1 rounded-md bg-[#251A0A] text-[#F59E0B] border border-[#F59E0B]/30">
+                  <History className="size-3.5" />
                 </span>
                 <CardTitle className="text-sm font-semibold text-[#F8FAFC] tracking-tight">
                   {t("officer.auditLogTitle", "Recent Investigation & Triage Audit Trail")}
                 </CardTitle>
               </div>
-              <span className="text-[11px] font-mono text-[#71717A]">
+              <span className="text-[11px] font-mono text-[#71717A] bg-[#141414] border border-[#222222] px-2 py-0.5 rounded-md">
                 {auditLogs.length} {t("officer.auditEntries", "Entries")}
               </span>
             </div>
           </CardHeader>
-          <CardContent className="p-4 sm:p-5 space-y-2">
+          <CardContent className="p-4 sm:p-5 space-y-2 bg-[#0A0A0A]">
             {auditLogs.slice(0, 4).map((log) => (
               <div
                 key={log.id}
-                className="flex items-start justify-between gap-3 p-3 rounded-lg bg-[#141414] border border-[#222222] text-xs"
+                className="flex items-start justify-between gap-3 p-3 rounded-xl bg-[#0C0C0C] border border-[#1C1C1C] hover:border-[#282828] text-xs transition-colors"
               >
                 <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-semibold text-[#F8FAFC]">{log.action}</span>
-                    <span className="font-mono text-[10px] text-[#A1A1AA] bg-[#1C1C1C] px-1.5 py-0.5 rounded border border-[#292929]">
+                    <span className="font-mono text-[10px] text-[#2DD4BF] bg-[#0D2926] px-1.5 py-0.5 rounded border border-[#0D9488]/30">
                       {log.complaintId}
                     </span>
                   </div>
@@ -250,7 +254,7 @@ export function OfficerDashboardPage() {
                   <span className="text-[10px] text-[#71717A] font-mono block">
                     {log.timestamp}
                   </span>
-                  <span className="text-[10px] text-[#14B8A6] font-medium">
+                  <span className="text-[10px] text-[#2DD4BF] font-medium font-mono">
                     {log.officer}
                   </span>
                 </div>

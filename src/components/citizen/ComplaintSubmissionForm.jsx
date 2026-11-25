@@ -156,53 +156,53 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
   // Success Feedback Screen
   if (submittedRecord) {
     return (
-      <Card className="bg-[#101010] border border-[#222222] shadow-sm overflow-hidden">
-        <div className="bg-gradient-to-r from-[#080808] to-[#141414] p-6 text-white text-center border-b border-[#222222]">
-          <div className="size-12 rounded-2xl bg-[#0D2926] border border-[#0D9488]/40 flex items-center justify-center mx-auto mb-3">
-            <CheckCircle2 className="size-6 text-[#14B8A6]" />
+      <Card className="bg-[#0A0A0A] border border-[#1C1C1C] rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-[#080808] p-6 sm:p-7 text-white text-center border-b border-[#1A1A1A]">
+          <div className="size-12 rounded-2xl bg-[#0D2926] border border-[#0D9488]/35 flex items-center justify-center mx-auto mb-3 shadow-xs">
+            <CheckCircle2 className="size-6 text-[#2DD4BF]" />
           </div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#14B8A6] bg-[#0D2926] border border-[#0D9488]/30 px-3 py-1 rounded-full">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/30 px-3 py-1 rounded-full font-mono">
             {t("citizen.successTitle", "Grievance Registered Successfully")}
           </span>
-          <h3 className="text-xl font-bold tracking-tight mt-3 text-[#F8FAFC]">
+          <h3 className="text-xl sm:text-2xl font-bold tracking-tight mt-3 text-[#F8FAFC]">
             Ticket #{submittedRecord.id}
           </h3>
-          <p className="text-xs text-[#A1A1AA] mt-1 max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-[#A1A1AA] mt-1.5 max-w-md mx-auto leading-relaxed">
             {t("citizen.successSubtitle", "Your complaint has been queued for municipal dispatch. You can track progress, timeline updates, and resolution verification in your dashboard.")}
           </p>
         </div>
 
         <CardContent className="p-6 space-y-5">
-          <div className="rounded-xl bg-[#171717] border border-[#292929] p-4 space-y-2.5 text-xs text-[#A1A1AA]">
-            <div className="flex justify-between items-center py-1 border-b border-[#222222]">
+          <div className="rounded-xl bg-[#0C0C0C] border border-[#1C1C1C] p-4 space-y-2.5 text-xs text-[#A1A1AA]">
+            <div className="flex justify-between items-center py-1 border-b border-[#1A1A1A]">
               <span className="text-[#71717A]">{t("citizen.fieldTitle", "Subject")}:</span>
               <span className="font-semibold text-[#F8FAFC]">{submittedRecord.title}</span>
             </div>
-            <div className="flex justify-between items-center py-1 border-b border-[#222222]">
+            <div className="flex justify-between items-center py-1 border-b border-[#1A1A1A]">
               <span className="text-[#71717A]">{t("citizen.fieldCategory", "Category")} & {t("citizen.fieldWard", "Ward")}:</span>
               <span className="font-medium text-[#F8FAFC]">
                 {tCategory(submittedRecord.category)} • {tWard(submittedRecord.ward)}
               </span>
             </div>
-            <div className="flex justify-between items-center py-1 border-b border-[#222222]">
+            <div className="flex justify-between items-center py-1 border-b border-[#1A1A1A]">
               <span className="text-[#71717A]">{t("citizen.autoAssignedDept", "Assigned Department")}:</span>
-              <span className="font-medium text-[#14B8A6]">
+              <span className="font-medium text-[#2DD4BF]">
                 {tDepartment(submittedRecord.assignedDepartment)}
               </span>
             </div>
             <div className="flex justify-between items-center py-1">
               <span className="text-[#71717A]">{t("citizen.submissionStatusLabel", "Initial Status")}:</span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#251A0A] text-[#F59E0B] border border-[#F59E0B]/30">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#251A0A]/70 text-[#F59E0B] border border-[#F59E0B]/25">
                 <span className="size-1.5 rounded-full bg-[#F59E0B]" />
                 {tStatus(submittedRecord.status)}
               </span>
             </div>
           </div>
 
-          <div className="p-3 rounded-lg bg-[#0D2926] border border-[#0D9488]/30 flex items-center gap-2 text-xs text-[#14B8A6]">
+          <div className="p-3.5 rounded-xl bg-[#0A1615] border border-[#0D9488]/30 flex items-center gap-2.5 text-xs text-[#2DD4BF]">
             <Sparkles className="size-4 shrink-0 text-[#14B8A6]" />
-            <span>
-              <strong>CivicPulse AI Clustering:</strong> {t("citizen.aiCorrelationNotice", "This grievance will be cross-referenced with nearby citizen reports to detect potential cascading infrastructure faults.")}
+            <span className="leading-snug">
+              <strong className="text-white">CivicPulse Heuristic Clustering:</strong> {t("citizen.aiCorrelationNotice", "This grievance will be cross-referenced with nearby citizen reports to detect potential cascading infrastructure faults.")}
             </span>
           </div>
 
@@ -211,7 +211,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
               variant="outline"
               size="sm"
               onClick={handleResetForm}
-              className="w-full sm:w-auto text-xs border-[#292929] bg-[#171717] text-[#F8FAFC] hover:bg-[#1C1C1C]"
+              className="w-full sm:w-auto text-xs border-[#222222] bg-[#121212] text-[#F8FAFC] hover:bg-[#1A1A1A] cursor-pointer rounded-lg"
             >
               {t("citizen.btnFileAnother", "Submit Another Problem")}
             </Button>
@@ -219,7 +219,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
               <Button
                 size="sm"
                 onClick={onCancel}
-                className="w-full sm:w-auto text-xs bg-[#0D9488] hover:bg-[#0F766E] text-white"
+                className="w-full sm:w-auto text-xs bg-[#0D9488] hover:bg-[#0F766E] text-white cursor-pointer rounded-lg shadow-xs"
               >
                 {t("citizen.tabMyComplaints", "Go to My Complaints")}
               </Button>
@@ -231,10 +231,10 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
   }
 
   return (
-    <Card className="bg-[#101010] border border-[#222222] shadow-sm">
-      <CardHeader className="p-5 border-b border-[#222222] bg-[#0A0A0A]">
-        <div className="flex items-center gap-2.5">
-          <div className="size-8 rounded-lg bg-[#0D2926] border border-[#0D9488]/40 flex items-center justify-center text-[#14B8A6]">
+    <Card className="bg-[#0A0A0A] border border-[#1C1C1C] rounded-2xl shadow-xs overflow-hidden">
+      <CardHeader className="p-5 sm:p-6 border-b border-[#1A1A1A] bg-[#080808]">
+        <div className="flex items-center gap-3">
+          <div className="size-9 rounded-xl bg-[#0D2926] border border-[#0D9488]/35 flex items-center justify-center text-[#2DD4BF] shadow-xs">
             <FileText className="size-4" />
           </div>
           <div>
@@ -260,10 +260,10 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder={t("citizen.fieldTitlePlaceholder", "e.g., Deep pothole at Elm St & 5th Ave crossing")}
-              className={`text-xs h-9 bg-[#171717] border-[#292929] text-[#F8FAFC] placeholder:text-[#71717A] ${errors.title ? "border-red-500 focus-visible:ring-red-400" : ""}`}
+              className={`text-xs h-9 bg-[#111111] border-[#222222] hover:border-[#2E2E2E] focus-visible:border-[#0D9488] text-[#F8FAFC] placeholder:text-[#52525B] rounded-lg ${errors.title ? "border-red-500 focus-visible:ring-red-400" : ""}`}
             />
             {errors.title && (
-              <p className="text-[11px] text-red-500 flex items-center gap-1 mt-1">
+              <p className="text-[11px] text-red-400 flex items-center gap-1 mt-1">
                 <AlertCircle className="size-3 shrink-0" />
                 {errors.title}
               </p>
@@ -281,10 +281,10 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
                 id="complaint-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
+                className="w-full h-9 px-3 rounded-lg border border-[#222222] hover:border-[#2E2E2E] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488] focus:border-[#0D9488]"
               >
                 {CITIZEN_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat} className="bg-[#171717] text-[#F8FAFC]">
+                  <option key={cat} value={cat} className="bg-[#111111] text-[#F8FAFC]">
                     {tCategory(cat)}
                   </option>
                 ))}
@@ -300,10 +300,10 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
                 id="complaint-ward"
                 value={ward}
                 onChange={(e) => setWard(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
+                className="w-full h-9 px-3 rounded-lg border border-[#222222] hover:border-[#2E2E2E] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488] focus:border-[#0D9488]"
               >
                 {CITIZEN_WARDS.map((w) => (
-                  <option key={w} value={w} className="bg-[#171717] text-[#F8FAFC]">
+                  <option key={w} value={w} className="bg-[#111111] text-[#F8FAFC]">
                     {tWard(w)}
                   </option>
                 ))}
@@ -323,11 +323,11 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
                 value={locationAddress}
                 onChange={(e) => setLocationAddress(e.target.value)}
                 placeholder={t("citizen.fieldLocationPlaceholder", "e.g., Outside 142 Oak Street, near bus stop 12")}
-                className={`text-xs h-9 pl-8 bg-[#171717] border-[#292929] text-[#F8FAFC] placeholder:text-[#71717A] ${errors.locationAddress ? "border-red-500 focus-visible:ring-red-400" : ""}`}
+                className={`text-xs h-9 pl-8 bg-[#111111] border-[#222222] hover:border-[#2E2E2E] focus-visible:border-[#0D9488] text-[#F8FAFC] placeholder:text-[#52525B] rounded-lg ${errors.locationAddress ? "border-red-500 focus-visible:ring-red-400" : ""}`}
               />
             </div>
             {errors.locationAddress && (
-              <p className="text-[11px] text-red-500 flex items-center gap-1 mt-1">
+              <p className="text-[11px] text-red-400 flex items-center gap-1 mt-1">
                 <AlertCircle className="size-3 shrink-0" />
                 {errors.locationAddress}
               </p>
@@ -345,10 +345,10 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={t("citizen.fieldDescriptionPlaceholder", "Describe the condition, size, duration, and any immediate hazards...")}
-              className={`text-xs bg-[#171717] border-[#292929] text-[#F8FAFC] placeholder:text-[#71717A] ${errors.description ? "border-red-500 focus-visible:ring-red-400" : ""}`}
+              className={`text-xs bg-[#111111] border-[#222222] hover:border-[#2E2E2E] focus-visible:border-[#0D9488] text-[#F8FAFC] placeholder:text-[#52525B] rounded-lg ${errors.description ? "border-red-500 focus-visible:ring-red-400" : ""}`}
             />
             {errors.description && (
-              <p className="text-[11px] text-red-500 flex items-center gap-1 mt-1">
+              <p className="text-[11px] text-red-400 flex items-center gap-1 mt-1">
                 <AlertCircle className="size-3 shrink-0" />
                 {errors.description}
               </p>
@@ -365,14 +365,14 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
             </Label>
 
             {photoUrl ? (
-              <div className="relative rounded-xl border border-[#0D9488]/40 bg-[#0D2926] p-3 flex items-center gap-3">
+              <div className="relative rounded-xl border border-[#0D9488]/35 bg-[#0A1615] p-3 flex items-center gap-3">
                 <img
                   src={photoUrl}
                   alt="Attachment Preview"
-                  className="size-16 rounded-lg object-cover border border-[#0D9488]/40 shrink-0"
+                  className="size-16 rounded-lg object-cover border border-[#0D9488]/30 shrink-0"
                 />
                 <div className="flex-1 min-w-0 text-xs">
-                  <div className="flex items-center gap-1.5 text-[#14B8A6] font-medium truncate">
+                  <div className="flex items-center gap-1.5 text-[#2DD4BF] font-medium truncate">
                     <ImageIcon className="size-3.5 shrink-0" />
                     <span className="truncate">{photoName || "Photo Attached"}</span>
                   </div>
@@ -385,7 +385,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
                   variant="ghost"
                   size="icon"
                   onClick={handleRemovePhoto}
-                  className="size-7 text-[#A1A1AA] hover:text-red-400 hover:bg-[#171717]"
+                  className="size-7 text-[#A1A1AA] hover:text-red-400 hover:bg-[#141414] rounded-lg"
                   aria-label={t("citizen.removePhoto", "Remove attached photo")}
                 >
                   <X className="size-4" />
@@ -393,7 +393,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
               </div>
             ) : (
               <div className="space-y-2">
-                <div className="border-2 border-dashed border-[#292929] rounded-xl p-4 text-center hover:border-[#14B8A6] transition-colors bg-[#141414]">
+                <div className="border border-dashed border-[#222222] hover:border-[#0D9488]/50 rounded-xl p-4 text-center transition-colors bg-[#0D0D0D]">
                   <Upload className="size-6 text-[#71717A] mx-auto mb-1.5" />
                   <p className="text-xs font-medium text-[#F8FAFC]">
                     {t("citizen.dragDropPhoto", "Upload a photo from your device")}
@@ -402,7 +402,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
                     {t("citizen.photoFormats", "Supports JPG, PNG or WebP up to 5MB")}
                   </p>
                   <label className="mt-2.5 inline-block cursor-pointer">
-                    <span className="px-3 py-1.5 rounded-lg bg-[#1C1C1C] border border-[#292929] text-xs font-medium text-[#F8FAFC] hover:bg-[#252525] shadow-2xs">
+                    <span className="px-3.5 py-1.5 rounded-lg bg-[#171717] border border-[#262626] text-xs font-medium text-[#F8FAFC] hover:bg-[#202020] transition-colors shadow-2xs">
                       {t("citizen.fieldPhoto", "Choose Image File")}
                     </span>
                     <input
@@ -415,7 +415,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
                 </div>
 
                 {/* Quick Sample Photos for Testing */}
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex items-center gap-2 pt-1 flex-wrap">
                   <span className="text-[11px] text-[#71717A] shrink-0">{t("citizen.samplePhotos", "Sample photo presets:")}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {SAMPLE_PHOTOS.map((sample) => (
@@ -423,7 +423,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
                         key={sample.name}
                         type="button"
                         onClick={() => handleSelectSamplePhoto(sample)}
-                        className="text-[10px] font-medium text-[#14B8A6] bg-[#0D2926] hover:bg-[#0D2926]/80 px-2 py-0.5 rounded-md border border-[#0D9488]/30 transition-colors"
+                        className="text-[10px] font-medium text-[#2DD4BF] bg-[#0D2926] hover:bg-[#0F3834] px-2.5 py-0.5 rounded-md border border-[#0D9488]/30 transition-colors cursor-pointer"
                       >
                         + {sample.name}
                       </button>
@@ -433,7 +433,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
               </div>
             )}
             {errors.photo && (
-              <p className="text-[11px] text-red-500 flex items-center gap-1 mt-1">
+              <p className="text-[11px] text-red-400 flex items-center gap-1 mt-1">
                 <AlertCircle className="size-3 shrink-0" />
                 {errors.photo}
               </p>
@@ -441,8 +441,8 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
           </div>
 
           {/* Form Actions */}
-          <div className="pt-3 border-t border-[#222222] flex items-center justify-between">
-            <div className="text-[11px] text-[#71717A] flex items-center gap-1">
+          <div className="pt-3 border-t border-[#1A1A1A] flex items-center justify-between">
+            <div className="text-[11px] text-[#71717A] flex items-center gap-1.5 font-mono">
               <ShieldCheck className="size-3.5 text-[#14B8A6]" />
               <span>{t("brand.mockBadge", "Stored in local demonstration state")}</span>
             </div>
@@ -454,7 +454,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
                   variant="outline"
                   size="sm"
                   onClick={onCancel}
-                  className="text-xs border-[#292929] bg-[#171717] text-[#F8FAFC] hover:bg-[#1C1C1C]"
+                  className="text-xs border-[#222222] bg-[#121212] text-[#F8FAFC] hover:bg-[#1A1A1A] rounded-lg cursor-pointer"
                 >
                   {t("common.cancel", "Cancel")}
                 </Button>
@@ -463,7 +463,7 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
                 type="submit"
                 size="sm"
                 disabled={isSubmitting}
-                className="text-xs font-medium bg-[#0D9488] hover:bg-[#0F766E] text-white gap-1.5"
+                className="text-xs font-medium bg-[#0D9488] hover:bg-[#0F766E] text-white gap-1.5 rounded-lg shadow-xs cursor-pointer"
               >
                 {isSubmitting ? (
                   <span>{t("citizen.submitting", "Registering...")}</span>

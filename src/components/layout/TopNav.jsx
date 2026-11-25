@@ -282,15 +282,15 @@ export function TopNav() {
             >
               <Avatar className="size-8 rounded-lg border border-[#0D9488]/30 bg-[#0D2926] shrink-0">
                 <AvatarFallback className="rounded-lg bg-[#0D2926] text-[#14B8A6] font-semibold text-xs">
-                  {user?.initials || "MC"}
+                  {user?.initials || (user?.name ? user.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase() : "CP")}
                 </AvatarFallback>
               </Avatar>
               <div className="hidden sm:flex flex-col text-left leading-tight">
                 <span className="text-xs font-semibold text-[#F8FAFC] whitespace-nowrap">
-                  {user?.name || "Dr. Maya Chen"}
+                  {user?.name || (isDemoMode ? "Civic Operator" : "Authenticated User")}
                 </span>
                 <span className="text-[10px] text-[#71717A] whitespace-nowrap">
-                  {user?.designation || (user?.role ? user.role.toUpperCase() : "Operations Lead")}
+                  {user?.designation || (user?.role ? user.role.toUpperCase() : "Staff")}
                 </span>
               </div>
             </Button>
@@ -305,8 +305,8 @@ export function TopNav() {
                       <span>{t("auth.demoSessionLabel", "Demonstration Session (Simulated Identity)")}</span>
                     </div>
                   )}
-                  <p className="text-xs font-semibold text-[#F8FAFC]">{user?.name || "Dr. Maya Chen"}</p>
-                  <p className="text-[11px] text-[#71717A]">{user?.email || "ops.director@civicpulse.gov"}</p>
+                  <p className="text-xs font-semibold text-[#F8FAFC]">{user?.name || (isDemoMode ? "Civic Operator" : "Authenticated User")}</p>
+                  <p className="text-[11px] text-[#71717A]">{user?.email || "session@civicpulse.org"}</p>
                   <span className="inline-flex items-center gap-1 text-[10px] text-[#14B8A6] font-medium mt-1">
                     <ShieldCheck className="size-3" />
                     {isDemoMode ? `DEMO ${user?.role ? user.role.toUpperCase() : "PERSONA"}` : (user?.role ? user.role.toUpperCase() : "MUNICIPAL")} • {user?.ward || user?.department || "Civic Authority"}

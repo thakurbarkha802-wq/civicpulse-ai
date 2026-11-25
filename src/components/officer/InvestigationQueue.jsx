@@ -81,19 +81,19 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
   }, [complaints, statusFilter, severityFilter, categoryFilter, searchTerm, sortBy])
 
   return (
-    <Card className="bg-[#101010] border border-[#222222] shadow-xs overflow-hidden">
+    <Card className="bg-[#0A0A0A] border border-[#1C1C1C] rounded-2xl shadow-xs overflow-hidden">
       {/* Header and Filter Controls */}
-      <CardHeader className="p-4 sm:p-5 border-b border-[#222222] bg-[#101010]">
+      <CardHeader className="p-4 sm:p-5 border-b border-[#1A1A1A] bg-[#080808]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="p-1 rounded bg-[#171717] border border-[#292929] text-white">
-                <ShieldAlert className="size-3.5 text-[#14B8A6]" />
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="p-1 rounded-md bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/30">
+                <ShieldAlert className="size-3.5" />
               </span>
               <CardTitle className="text-base font-semibold text-[#F8FAFC] tracking-tight">
                 {t("officer.queueTitle", "Municipal Investigation Queue")}
               </CardTitle>
-              <span className="text-xs font-mono font-bold bg-[#0D2926] text-[#14B8A6] border border-[#0D9488]/30 px-2 py-0.5 rounded-full">
+              <span className="text-xs font-mono font-bold bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/30 px-2 py-0.5 rounded-full">
                 {filteredAndSorted.length} {t("officer.activeTicketsCount", "in Queue")}
               </span>
             </div>
@@ -113,7 +113,7 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                 setSeverityFilter("all")
                 setCategoryFilter("all")
               }}
-              className="text-xs h-8 border-[#292929] bg-[#171717] text-[#F8FAFC] hover:bg-[#1C1C1C]"
+              className="text-xs h-8 border-[#222222] bg-[#141414] text-[#F8FAFC] hover:bg-[#1C1C1C] rounded-lg cursor-pointer"
             >
               {t("common.clearFilters", "Reset Filters")}
             </Button>
@@ -121,7 +121,7 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
         </div>
 
         {/* Filter Toolbar */}
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-3 border-t border-[#222222]">
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-3 border-t border-[#1A1A1A]">
           {/* Keyword Search */}
           <div className="relative lg:col-span-2">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-[#71717A]" />
@@ -129,7 +129,7 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={t("common.searchPlaceholder", "Search by ID, keyword, street, ward...")}
-              className="h-8 pl-8 text-xs bg-[#171717] border-[#292929] text-[#F8FAFC] placeholder:text-[#71717A]"
+              className="h-8.5 pl-8 text-xs bg-[#111111] border-[#222222] hover:border-[#2E2E2E] focus-visible:border-[#0D9488] text-[#F8FAFC] placeholder:text-[#52525B] rounded-lg"
             />
           </div>
 
@@ -137,11 +137,11 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-8 px-2.5 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:ring-1 focus:ring-[#0D9488]"
+            className="h-8.5 px-3 rounded-lg border border-[#222222] hover:border-[#2E2E2E] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
           >
-            <option value="all" className="bg-[#171717] text-[#F8FAFC]">{t("common.allStatuses", "All Statuses")}</option>
+            <option value="all" className="bg-[#111111] text-[#F8FAFC]">{t("common.allStatuses", "All Statuses")}</option>
             {CITIZEN_STATUSES.map((st) => (
-              <option key={st} value={st} className="bg-[#171717] text-[#F8FAFC]">
+              <option key={st} value={st} className="bg-[#111111] text-[#F8FAFC]">
                 {tStatus(st)}
               </option>
             ))}
@@ -151,11 +151,11 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
           <select
             value={severityFilter}
             onChange={(e) => setSeverityFilter(e.target.value)}
-            className="h-8 px-2.5 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:ring-1 focus:ring-[#0D9488]"
+            className="h-8.5 px-3 rounded-lg border border-[#222222] hover:border-[#2E2E2E] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
           >
-            <option value="all" className="bg-[#171717] text-[#F8FAFC]">{t("common.allSeverities", "All Severities")}</option>
+            <option value="all" className="bg-[#111111] text-[#F8FAFC]">{t("common.allSeverities", "All Severities")}</option>
             {CITIZEN_SEVERITIES.map((sev) => (
-              <option key={sev} value={sev} className="bg-[#171717] text-[#F8FAFC]">
+              <option key={sev} value={sev} className="bg-[#111111] text-[#F8FAFC]">
                 {tPriority(sev)}
               </option>
             ))}
@@ -165,11 +165,11 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="h-8 px-2.5 rounded-lg border border-[#292929] bg-[#171717] text-xs text-[#F8FAFC] focus:ring-1 focus:ring-[#0D9488]"
+            className="h-8.5 px-3 rounded-lg border border-[#222222] hover:border-[#2E2E2E] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
           >
-            <option value="priority-desc" className="bg-[#171717] text-[#F8FAFC]">{t("common.priorityDesc", "Sort: Priority (Critical First)")}</option>
-            <option value="date-desc" className="bg-[#171717] text-[#F8FAFC]">{t("common.dateDesc", "Sort: Date (Newest First)")}</option>
-            <option value="date-asc" className="bg-[#171717] text-[#F8FAFC]">{t("common.dateAsc", "Sort: Date (Oldest First)")}</option>
+            <option value="priority-desc" className="bg-[#111111] text-[#F8FAFC]">{t("common.priorityDesc", "Sort: Priority (Critical First)")}</option>
+            <option value="date-desc" className="bg-[#111111] text-[#F8FAFC]">{t("common.dateDesc", "Sort: Date (Newest First)")}</option>
+            <option value="date-asc" className="bg-[#111111] text-[#F8FAFC]">{t("common.dateAsc", "Sort: Date (Oldest First)")}</option>
           </select>
         </div>
       </CardHeader>
@@ -179,18 +179,18 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
         {filteredAndSorted.length > 0 ? (
           <>
             {/* ─── Mobile Cards View (Responsive for viewports < md / up to 640px) ─── */}
-            <div className="block md:hidden p-3.5 space-y-3 bg-[#0C0C0C]">
+            <div className="block md:hidden p-3.5 space-y-3 bg-[#080808]">
               {filteredAndSorted.map((item) => {
                 const rippleCount = item.aiRelatedComplaints?.length || 0
                 return (
                   <div
                     key={`mobile-${item.id}`}
-                    className="bg-[#141414] border border-[#222222] rounded-xl p-4 space-y-3 hover:border-[#292929] transition-all shadow-xs"
+                    className="bg-[#0C0C0C] border border-[#1C1C1C] rounded-xl p-4 space-y-3 hover:border-[#282828] transition-all shadow-xs"
                   >
                     {/* Header: ID + Status + Severity Badges */}
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-mono text-xs font-bold text-[#14B8A6] bg-[#0D2926] border border-[#0D9488]/40 px-2 py-0.5 rounded">
+                        <span className="font-mono text-xs font-bold text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded-md">
                           {item.id}
                         </span>
                         <StatusBadge status={item.status} />
@@ -204,16 +204,16 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                         {item.title}
                       </h4>
                       <div className="mt-2 flex items-center gap-2 flex-wrap">
-                        <span className="text-[10px] font-medium text-[#14B8A6] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded inline-block">
+                        <span className="text-[10px] font-medium text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded inline-block">
                           {tCategory(item.category)}
                         </span>
                         {rippleCount > 0 ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#14B8A6] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded-full font-mono">
                             <Network className="size-3 text-[#14B8A6]" />
                             {rippleCount} {rippleCount === 1 ? t("officer.suggestedLinks", "Link") : t("officer.suggestedLinks", "Links")}
                           </span>
                         ) : (
-                          <span className="text-[10px] text-[#71717A] bg-[#171717] border border-[#222222] px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] text-[#71717A] bg-[#141414] border border-[#222222] px-2 py-0.5 rounded-full font-mono">
                             {t("officer.noCorrelations", "Isolated")}
                           </span>
                         )}
@@ -221,21 +221,21 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                     </div>
 
                     {/* Location & Ward */}
-                    <div className="pt-2.5 border-t border-[#1C1C1C] text-xs text-[#A1A1AA] space-y-1">
+                    <div className="pt-2.5 border-t border-[#1A1A1A] text-xs text-[#A1A1AA] space-y-1">
                       {item.locationAddress && (
                         <div className="flex items-start gap-1.5 break-words">
                           <MapPin className="size-3.5 text-[#71717A] shrink-0 mt-0.5" />
                           <span className="text-[#F8FAFC] font-medium leading-normal">{item.locationAddress}</span>
                         </div>
                       )}
-                      <div className="text-[11px] text-[#71717A] pl-5">
+                      <div className="text-[11px] text-[#71717A] pl-5 font-mono">
                         {tWard(item.ward)}
                       </div>
                     </div>
 
                     {/* Assigned Department */}
-                    <div className="pt-2.5 border-t border-[#1C1C1C] flex items-start gap-2">
-                      <Building2 className="size-3.5 text-[#14B8A6] shrink-0 mt-0.5" />
+                    <div className="pt-2.5 border-t border-[#1A1A1A] flex items-start gap-2">
+                      <Building2 className="size-3.5 text-[#2DD4BF] shrink-0 mt-0.5" />
                       <div className="min-w-0 flex-1">
                         <span className="text-[10px] uppercase font-semibold text-[#71717A] block">
                           {t("officer.colDepartment", "Assigned Unit")}
@@ -248,7 +248,7 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
 
                     {/* Inspection Warning Banner (if applicable) */}
                     {item.fieldInspectionRequired && (
-                      <div className="p-2.5 rounded-lg bg-[#251A0A] border border-[#F59E0B]/30 flex items-center gap-2 text-xs text-[#FBBF24]">
+                      <div className="p-2.5 rounded-lg bg-[#251A0A]/70 border border-[#F59E0B]/25 flex items-center gap-2 text-xs text-[#FBBF24]">
                         <Truck className="size-4 shrink-0 text-[#F59E0B]" />
                         <span className="font-semibold leading-snug">
                           {t("officer.dispatchFieldCrew", "Field Crew Deployment Required")}
@@ -256,12 +256,12 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                       </div>
                     )}
 
-                    {/* Action Button: Full width on mobile for easy accessibility */}
-                    <div className="pt-2.5 border-t border-[#1C1C1C]">
+                    {/* Action Button */}
+                    <div className="pt-2.5 border-t border-[#1A1A1A]">
                       <Button
                         size="sm"
                         onClick={() => onSelectComplaint(item)}
-                        className="w-full h-9 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold gap-1.5 inline-flex items-center justify-center transition-all shadow-xs"
+                        className="w-full h-9 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold gap-1.5 inline-flex items-center justify-center transition-all shadow-xs cursor-pointer"
                       >
                         <span>{t("officer.btnStartInvestigation", "Investigate")}</span>
                         <ChevronRight className="size-3.5" />
@@ -275,7 +275,7 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
             {/* ─── Desktop & Tablet Table View (Preserved for md: and up) ─── */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse min-w-[800px]">
-                <thead className="bg-[#080808] border-b border-[#222222] text-[#A1A1AA] select-none">
+                <thead className="bg-[#070707] border-b border-[#1A1A1A] text-[#71717A] select-none">
                   <tr>
                     <th className="py-2.5 px-4 font-semibold w-28">{t("officer.colRef", "Ticket ID")}</th>
                     <th className="py-2.5 px-4 font-semibold min-w-56">{t("officer.colRef", "Title & Category")}</th>
@@ -287,25 +287,25 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                     <th className="py-2.5 px-4 text-right font-semibold w-28">{t("officer.colActions", "Action")}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#222222]">
+                <tbody className="divide-y divide-[#161616]">
                   {filteredAndSorted.map((item) => {
                     const rippleCount = item.aiRelatedComplaints?.length || 0
                     return (
                       <tr
                         key={item.id}
-                        className="hover:bg-[#171717]/80 transition-colors group"
+                        className="hover:bg-[#101010] transition-colors group"
                       >
                         {/* Reference ID */}
-                        <td className="py-3 px-4 font-mono font-bold text-[#14B8A6] whitespace-nowrap">
+                        <td className="py-3 px-4 font-mono font-bold text-[#2DD4BF] whitespace-nowrap">
                           {item.id}
                         </td>
 
                         {/* Title & Category */}
                         <td className="py-3 px-4">
-                          <div className="font-semibold text-[#F8FAFC] line-clamp-1 group-hover:text-[#14B8A6] transition-colors">
+                          <div className="font-semibold text-[#F8FAFC] line-clamp-1 group-hover:text-[#2DD4BF] transition-colors">
                             {item.title}
                           </div>
-                          <span className="text-[10px] font-medium text-[#14B8A6] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded mt-0.5 inline-block">
+                          <span className="text-[10px] font-medium text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded mt-0.5 inline-block">
                             {tCategory(item.category)}
                           </span>
                         </td>
@@ -313,7 +313,7 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                         {/* Ward & Address */}
                         <td className="py-3 px-4 text-[#A1A1AA]">
                           <div className="truncate max-w-48 font-medium text-[#F8FAFC]">{item.locationAddress}</div>
-                          <div className="text-[10px] text-[#71717A]">{tWard(item.ward)}</div>
+                          <div className="text-[10px] text-[#71717A] font-mono">{tWard(item.ward)}</div>
                         </td>
 
                         {/* Severity */}
@@ -332,7 +332,7 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                             {item.assignedDepartment ? tDepartment(item.assignedDepartment) : t("citizen.pendingDeptTriage", "Unassigned")}
                           </span>
                           {item.fieldInspectionRequired && (
-                            <span className="inline-flex items-center gap-1 text-[10px] text-[#F59E0B] font-semibold bg-[#251A0A] border border-[#F59E0B]/30 px-1.5 py-0.5 rounded mt-1">
+                            <span className="inline-flex items-center gap-1 text-[10px] text-[#F59E0B] font-semibold bg-[#251A0A]/70 border border-[#F59E0B]/25 px-1.5 py-0.5 rounded mt-1">
                               <Truck className="size-2.5" /> {t("officer.dispatchFieldCrew", "Field Crew")}
                             </span>
                           )}
@@ -341,12 +341,12 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                         {/* AI Ripple Links */}
                         <td className="py-3 px-4 whitespace-nowrap">
                           {rippleCount > 0 ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#14B8A6] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded-full">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2DD4BF] bg-[#0D2926] border border-[#0D9488]/30 px-2 py-0.5 rounded-full font-mono">
                               <Network className="size-3 text-[#14B8A6]" />
                               {rippleCount} {rippleCount === 1 ? t("officer.suggestedLinks", "Link") : t("officer.suggestedLinks", "Links")}
                             </span>
                           ) : (
-                            <span className="text-[11px] text-[#71717A]">{t("officer.noCorrelations", "Isolated")}</span>
+                            <span className="text-[11px] text-[#71717A] font-mono">{t("officer.noCorrelations", "Isolated")}</span>
                           )}
                         </td>
 
@@ -355,7 +355,7 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                           <Button
                             size="sm"
                             onClick={() => onSelectComplaint(item)}
-                            className="text-xs h-7 px-2.5 border border-[#292929] bg-[#171717] hover:bg-[#1C1C1C] text-[#F8FAFC] gap-1"
+                            className="text-xs h-7 px-3 border border-[#222222] bg-[#141414] hover:bg-[#1C1C1C] text-[#F8FAFC] gap-1 rounded-lg cursor-pointer transition-colors"
                           >
                             <span>{t("officer.btnStartInvestigation", "Investigate")}</span>
                             <ChevronRight className="size-3" />

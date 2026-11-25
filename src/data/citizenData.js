@@ -58,7 +58,7 @@ const INITIAL_CITIZEN_COMPLAINTS = [
       {
         date: "Nov 22, 2026 • 07:50 AM",
         officer: "Officer Elena Ramos",
-        note: "Initial triage completed. Correlated with adjacent water main pressure drop telemetry. Field crew Unit 07 assigned for excavation.",
+        note: "Initial triage completed. Correlated with adjacent water main report in demo scenario. Road crew assigned in scheduled queue.",
       },
     ],
     timeline: [
@@ -90,8 +90,8 @@ const INITIAL_CITIZEN_COMPLAINTS = [
         categoryLink: "Underground hydraulic erosion undermining asphalt sub-base",
         widerImpact: "Risk of sinkhole collapse impacting Bus Route 14/22 and storm sewer culvert",
         verificationStatus: "verified",
-        verifiedBy: "Officer Elena Ramos",
-        verificationNote: "On-site acoustic sensor confirms sub-surface water leakage directly beneath asphalt.",
+        verifiedBy: "Simulated Model Scenario",
+        verificationNote: "Hypothetical Scenario Narrative: Simulated correlation modeling potential water main sub-base wash-out. Not attributed to a real officer or live acoustic sensor.",
       },
       {
         id: "CP-CIT-2026-8842",
@@ -128,7 +128,7 @@ const INITIAL_CITIZEN_COMPLAINTS = [
       {
         date: "Nov 22, 2026 • 08:30 AM",
         officer: "Officer Elena Ramos",
-        note: "Elevated to Critical. Flow rate estimated at 35 gallons/minute. Acoustic telemetry matched with District 4 sensor P-402.",
+        note: "Elevated to Critical. Flow rate estimated at 35 gallons/minute. Linked to adjacent sub-surface reports in demo scenario.",
       },
     ],
     timeline: [
@@ -140,7 +140,7 @@ const INITIAL_CITIZEN_COMPLAINTS = [
       {
         step: "Under Review",
         date: "Nov 22, 2026 • 08:15 AM",
-        notes: "Telemetry cross-referenced with District 4 pipe pressure sensor P-402.",
+        notes: "Cross-referenced with adjacent utility report in demo scenario.",
       },
     ],
     aiRelatedComplaints: [
@@ -265,7 +265,7 @@ const INITIAL_CITIZEN_COMPLAINTS = [
         widerImpact: "Resolved backpressure flooding across 300m of bike track",
         verificationStatus: "verified",
         verifiedBy: "Senior Inspector Marcus Vance",
-        verificationNote: "Verified clear flow confirmed via downstream weir float sensor.",
+        verificationNote: "Field inspection confirmed clear water drainage after culvert clearance (Demo record).",
       },
     ],
   },
@@ -288,7 +288,7 @@ const INITIAL_CITIZEN_COMPLAINTS = [
       verifiedBy: "Operations Supervisor Karen Diaz",
       date: "Nov 17, 2026",
       evidenceNotes:
-        "Compactor sensor cleared and rebooted. Area cleaned and sanitized with high-pressure wash. Bin telemetry restored to active municipal monitor.",
+        "Compactor mechanism cleared and area sanitized. Verification logged for demo record.",
       evidencePhoto: null,
     },
     officerNotes: [
@@ -307,7 +307,7 @@ const INITIAL_CITIZEN_COMPLAINTS = [
       {
         step: "Under Review",
         date: "Nov 16, 2026 • 11:30 AM",
-        notes: "Sensor error code matched with Waste Logistics dispatch.",
+        notes: "Simulated dispatch routing matched with Waste Management queue.",
       },
       {
         step: "In Progress",
@@ -393,18 +393,44 @@ export function normalizeDepartmentName(name, category) {
 }
 
 /**
- * Ensures legacy records in storage receive canonical department references.
+ * Ensures legacy records in storage receive canonical department references and sanitizes
+ * legacy fabricated telemetry claims in simulated AI relationships without altering genuine records.
  */
-function normalizeComplaintRecord(record) {
+export function normalizeComplaintRecord(record) {
   if (!record || typeof record !== "object") return record
   const canonicalDept = normalizeDepartmentName(record.assignedDepartment, record.category)
+  let updatedRecord = record
   if (record.assignedDepartment !== canonicalDept) {
-    return {
-      ...record,
+    updatedRecord = {
+      ...updatedRecord,
       assignedDepartment: canonicalDept,
     }
   }
-  return record
+  // Sanitize only known legacy fabricated sensor/telemetry claims in AI relationships
+  if (Array.isArray(updatedRecord.aiRelatedComplaints)) {
+    const sanitizedAiLinks = updatedRecord.aiRelatedComplaints.map((link) => {
+      if (!link || typeof link !== "object") return link
+      const note = typeof link.verificationNote === "string" ? link.verificationNote : ""
+      const isLegacyFabricatedClaim =
+        (note.includes("acoustic sensor") || note.includes("pressure drop telemetry")) &&
+        !note.includes("Not attributed")
+
+      if (isLegacyFabricatedClaim) {
+        return {
+          ...link,
+          verifiedBy: "Simulated Model Scenario",
+          verificationNote:
+            "Hypothetical Scenario Narrative: Simulated correlation modeling potential water main sub-base wash-out. Not attributed to a real officer or live acoustic sensor.",
+        }
+      }
+      return link
+    })
+    updatedRecord = {
+      ...updatedRecord,
+      aiRelatedComplaints: sanitizedAiLinks,
+    }
+  }
+  return updatedRecord
 }
 
 /**
@@ -613,7 +639,7 @@ export function updateAiRelationship(complaintId, relatedId, verificationStatus,
       return {
         ...link,
         verificationStatus, // "verified" | "rejected" | "further_investigation"
-        verifiedBy: "Officer Elena Ramos",
+        verifiedBy: "Simulated Review",
         verificationNote: notes || null,
       }
     }
@@ -699,7 +725,7 @@ function generateMockAiSuggestions(category, ward) {
   return [
     {
       id: `CP-REF-${Math.floor(1000 + Math.random() * 9000)}`,
-      title: `Related municipal telemetry pattern in ${ward.split("•")[0].trim()}`,
+      title: `Related simulated incident pattern in ${ward.split("•")[0].trim()}`,
       sector: category,
       heuristicScore: 78,
       proximity: "Within 180m radius",
