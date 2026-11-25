@@ -13,19 +13,19 @@ const ICON_MAP = {
 
 const ACCENT_STYLES = {
   teal: {
-    bg: "bg-[#0D2926]",
+    bg: "bg-[#0D2926]/70",
     text: "text-[#2DD4BF]",
-    border: "group-hover:border-[#0D9488]/50",
+    border: "group-hover:border-[#0D9488]/30",
   },
   amber: {
-    bg: "bg-[#251A0A]",
+    bg: "bg-[#251A0A]/70",
     text: "text-[#FBBF24]",
-    border: "group-hover:border-[#F59E0B]/40",
+    border: "group-hover:border-[#F59E0B]/30",
   },
   navy: {
-    bg: "bg-[#0E2316]",
+    bg: "bg-[#0E2316]/70",
     text: "text-[#4ADE80]",
-    border: "group-hover:border-[#22C55E]/40",
+    border: "group-hover:border-[#22C55E]/30",
   },
 }
 
@@ -98,25 +98,30 @@ export function KpiCards() {
         return (
           <Card
             key={kpi.id}
-            className={`group bg-[#101010] border border-[#222222] shadow-xs hover:border-[#292929] transition-all duration-200 flex flex-col justify-between h-full ${accent.border}`}
+            className={`group bg-[#0A0A0A] border border-[#1C1C1C] shadow-xs hover:border-[#282828] transition-all duration-150 flex flex-col justify-between h-full rounded-xl ${accent.border}`}
           >
             <CardContent className="p-4 sm:p-5 flex flex-col justify-between h-full space-y-3">
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#71717A] uppercase tracking-wider line-clamp-1" title={localized.title}>
+                  <span
+                    className="text-[11px] font-semibold text-[#71717A] uppercase tracking-wider line-clamp-1"
+                    title={localized.title}
+                  >
                     {localized.title}
                   </span>
-                  <span className={`p-2 rounded-lg shrink-0 ${accent.bg} ${accent.text} transition-colors border border-transparent group-hover:border-current/20`}>
+                  <span
+                    className={`p-2 rounded-lg shrink-0 ${accent.bg} ${accent.text} transition-colors border border-transparent group-hover:border-current/20`}
+                  >
                     <Icon className="size-4" />
                   </span>
                 </div>
 
                 <div className="flex items-baseline gap-2.5 mt-2">
-                  <span className="text-2xl font-bold tracking-tight text-[#F8FAFC] font-mono">
+                  <span className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC] font-mono">
                     {kpi.value}
                   </span>
                   <div
-                    className={`inline-flex items-center text-xs font-semibold gap-0.5 ${
+                    className={`inline-flex items-center text-xs font-semibold gap-1 ${
                       isPositive
                         ? "text-emerald-400"
                         : isNegative
@@ -134,11 +139,14 @@ export function KpiCards() {
                 </div>
               </div>
 
-              <div className="pt-2.5 border-t border-[#1C1C1C] flex flex-col justify-between text-[11px] text-[#A1A1AA] gap-1.5 min-h-[3.25rem]">
-                <span className="line-clamp-2 text-[11.5px] leading-snug text-[#A1A1AA]" title={localized.subtext}>
+              <div className="pt-2.5 border-t border-[#171717] flex flex-col justify-between text-[11px] text-[#A1A1AA] gap-2 min-h-[3rem]">
+                <span
+                  className="line-clamp-2 text-[11.5px] leading-snug text-[#A1A1AA]"
+                  title={localized.subtext}
+                >
                   {localized.subtext}
                 </span>
-                <span className="self-start shrink-0 text-[#71717A] font-mono text-[10px] uppercase bg-[#171717] border border-[#292929] px-1.5 py-0.5 rounded">
+                <span className="self-start shrink-0 text-[#71717A] font-mono text-[10px] uppercase bg-[#121212] border border-[#1F1F1F] px-1.5 py-0.5 rounded">
                   {localized.period}
                 </span>
               </div>

@@ -389,7 +389,7 @@ export const hi = {
   // Recent Complaints Table
   recentTable: {
     title: "हाल की नागरिक शिकायतें",
-    liveFeed: "लाइव फीड",
+    liveFeed: "सिम्युलेटेड डेटा",
     subtitle: "नागरिक, अधिकारी एवं प्रशासनिक संचालन में समकालिक आधिकारिक नगर निगम शिकायतें।",
     viewAll: "समस्त शिकायतें देखें",
     colTicketId: "टिकट आईडी",
@@ -406,15 +406,15 @@ export const hi = {
   // Civic Ripple Intelligence & Explorer
   ripple: {
     intelligenceBadge: "सिविक रिपल इंटेलिजेंस",
-    liveCascadeActive: "सक्रिय कैस्केड लाइव",
+    liveCascadeActive: "सिम्युलेटेड कैस्केड मॉडल",
     launchExplorer: "एक्सप्लोरर खोलें",
-    preventedLoss: "निवारित क्षति:",
-    transitImpact: "यातायात प्रभाव:",
+    preventedLoss: "अनुमानित क्षति (मॉडल):",
+    transitImpact: "अनुमानित पारगमन प्रभाव:",
     containmentTitle: "बहु-क्षेत्रीय विफलता रोकथाम नियंत्रण",
     linkedNodes: "४ संबद्ध विभागीय नोड्स",
     node: "नोड",
-    actionSynthesisTitle: "नागरिक कार्रवाई संश्लेषण:",
-    actionSynthesisDesc: "ध्वनिक जल टेलीमेट्री के साथ नागरिक नमी रिपोर्टों को सहसंबंधित करके, सिविकपल्स एआई ने सड़क धंसने से पूर्व समकालिक खुदाई का आदेश दिया।",
+    actionSynthesisTitle: "सिम्युलेशन संश्लेषण:",
+    actionSynthesisDesc: "मॉडल दर्शाता है कि कैसे नागरिक नमी रिपोर्टों को ध्वनिक पाइप टेलीमेट्री के साथ सहसंबंधित करने से संभावित सड़क धंसने से पूर्व समकालिक मरम्मत दल भेजा जा सकता है।",
 
     // Explorer Page
     explorerSystemicBadge: "प्रणालीगत बुद्धिमत्ता",
@@ -437,9 +437,9 @@ export const hi = {
     // Application Simulation Incident Display
     incidentTitle: "बहु-विभागीय कैस्केड: मुख्य जल पाइपलाइन विखंडन",
     incidentLocation: "चौथा एवं एल्म एवेन्यू चौराहा, वार्ड ४",
-    incidentConfidence: "९८% एआई पैटर्न मिलान",
-    incidentPreventedLoss: "$१,४५,००० अनुमानित संपार्श्विक क्षति से बचाव",
-    incidentTimeSaved: "४.५ घंटे सार्वजनिक पारगमन विलंब से बचाव",
+    incidentConfidence: "९८% सिम्युलेटेड पैटर्न मिलान",
+    incidentPreventedLoss: "$१,४५,००० संभावित संपार्श्विक क्षति (सिम्युलेटेड मॉडल)",
+    incidentTimeSaved: "४.५ घंटे संभावित पारगमन विलंब (सिम्युलेटेड अनुमान)",
     stage1Title: "मूल कारण: उच्च-दबाव मुख्य पाइपलाइन विखंडन",
     stage1Detail: "दुकानदारों की १४ पृथक शिकायतों को टेलीमेट्री एवं भू-स्थानिक क्लस्टरिंग से संकलित किया गया।",
     stage2Title: "कैस्केड १: सड़क धंसने एवं सिंकहोल का खतरा",
@@ -521,7 +521,7 @@ export const hi = {
     resolvedTitle: "समाधान संपन्न एवं बंद",
     resolvedSubtext: "{rate}% समग्र समाधान दर",
     resolvedChange: "समाधान",
-    periodLiveStore: "सजीव डेटा",
+    periodLiveStore: "स्थानीय डेटा",
     periodDispatched: "प्रेषित दल",
   },
 
@@ -536,7 +536,7 @@ export const hi = {
 
   // Municipal Activity Feed
   activityFeed: {
-    title: "सजीव नगर निगम गतिविधियां",
+    title: "नगर निगम गतिविधि प्रवाह",
     auditLog: "ऑडिट लॉग",
     empty: "कोई हालिया गतिविधि दर्ज नहीं है।",
     simulation: "सिम्युलेशन",

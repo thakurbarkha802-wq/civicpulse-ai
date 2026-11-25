@@ -389,7 +389,7 @@ export const en = {
   // Recent Complaints Table
   recentTable: {
     title: "Recent Citizen Complaints",
-    liveFeed: "Live Feed",
+    liveFeed: "Simulated Store",
     subtitle: "Authoritative municipal complaints synchronized across Citizen, Officer, and Admin operations.",
     viewAll: "View All Complaints",
     colTicketId: "Ticket ID",
@@ -406,15 +406,15 @@ export const en = {
   // Civic Ripple Intelligence & Explorer
   ripple: {
     intelligenceBadge: "Civic Ripple Intelligence",
-    liveCascadeActive: "Live Cascade Active",
+    liveCascadeActive: "Simulated Cascade Model",
     launchExplorer: "Launch Explorer",
-    preventedLoss: "Prevented:",
-    transitImpact: "Transit Impact:",
+    preventedLoss: "Projected Damage (Model):",
+    transitImpact: "Projected Transit Impact:",
     containmentTitle: "Cascading Multi-Sector Failure Containment",
     linkedNodes: "4 Linked Department Nodes",
     node: "Node",
-    actionSynthesisTitle: "Civic Action Synthesis:",
-    actionSynthesisDesc: "By correlating citizen moisture reports with acoustic water telemetry, CivicPulse AI dispatched synchronized road excavation before pavement collapse occurred.",
+    actionSynthesisTitle: "Simulation Synthesis:",
+    actionSynthesisDesc: "Model correlates simulated moisture reports with acoustic pipe telemetry to project how synchronized road excavation could mitigate secondary ground subsidence.",
 
     // Explorer Page
     explorerSystemicBadge: "Systemic Intelligence",
@@ -437,9 +437,9 @@ export const en = {
     // Application Simulation Incident Display
     incidentTitle: "Multi-Agency Cascade: Downtown Water Main Breach",
     incidentLocation: "4th & Elm Avenue, Ward 4",
-    incidentConfidence: "98% AI Pattern Match",
-    incidentPreventedLoss: "$145,000 estimated secondary damages",
-    incidentTimeSaved: "4.5 hours public transit delay averted",
+    incidentConfidence: "98% Simulated Pattern Match",
+    incidentPreventedLoss: "$145,000 projected secondary loss (simulated model)",
+    incidentTimeSaved: "4.5h potential transit delay (simulated detour estimate)",
     stage1Title: "Root Cause: High-Pressure Main Rupture",
     stage1Detail: "14 individual complaints from shopkeepers grouped via telemetry & geo-spatial clustering.",
     stage2Title: "Cascade 1: Pavement Subsidence & Sinkhole Risk",
@@ -521,7 +521,7 @@ export const en = {
     resolvedTitle: "Resolved & Closed",
     resolvedSubtext: "{rate}% resolution rate across registry",
     resolvedChange: "resolved",
-    periodLiveStore: "Live Store",
+    periodLiveStore: "Local Store",
     periodDispatched: "Dispatched",
   },
 
@@ -536,7 +536,7 @@ export const en = {
 
   // Municipal Activity Feed
   activityFeed: {
-    title: "Live Municipal Activity",
+    title: "Municipal Activity Stream",
     auditLog: "Audit Log",
     empty: "No recent activity recorded.",
     simulation: "Simulation",

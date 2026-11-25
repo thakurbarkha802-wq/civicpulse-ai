@@ -26,20 +26,20 @@ export function CivicRipplePanel() {
   const incident = MOCK_RIPPLE_INCIDENT
 
   return (
-    <Card className="bg-[#0A0A0A] border border-[#222222] shadow-xs overflow-hidden">
+    <Card className="bg-[#0A0A0A] border border-[#1C1C1C] rounded-2xl shadow-xs overflow-hidden">
       {/* Top Banner / Headline */}
-      <div className="bg-[#080808] p-5 sm:p-6 text-white border-b border-[#222222]">
+      <div className="bg-[#080808] p-5 sm:p-6 text-white border-b border-[#1A1A1A]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="p-1 rounded bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/40">
+              <span className="p-1 rounded-md bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/30">
                 <Network className="size-3.5" />
               </span>
               <span className="text-xs font-semibold uppercase tracking-wider text-[#2DD4BF]">
                 {t("ripple.intelligenceBadge", "Civic Ripple Intelligence")}
               </span>
-              <span className="text-[10px] bg-[#1F1608] text-[#FBBF24] border border-[#F59E0B]/30 px-2 py-0.5 rounded-full font-medium">
-                {t("ripple.liveCascadeActive", "Live Cascade Active")}
+              <span className="text-[10px] bg-[#141414] text-[#A1A1AA] border border-[#222222] px-2 py-0.5 rounded-full font-mono">
+                {t("ripple.liveCascadeActive", "Simulated Cascade Model")}
               </span>
             </div>
             <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#F8FAFC]">
@@ -47,8 +47,10 @@ export function CivicRipplePanel() {
             </h3>
             <p className="text-xs text-[#A1A1AA] flex items-center gap-2 flex-wrap">
               <span>{t("ripple.incidentLocation", incident.location)}</span>
-              <span className="text-[#71717A]">•</span>
-              <span className="text-[#2DD4BF] font-mono font-medium">{t("ripple.incidentConfidence", incident.confidenceScore)}</span>
+              <span className="text-[#52525B]">•</span>
+              <span className="text-[#2DD4BF] font-mono font-medium">
+                {t("ripple.incidentConfidence", incident.confidenceScore)}
+              </span>
             </p>
           </div>
 
@@ -59,7 +61,7 @@ export function CivicRipplePanel() {
             render={
               <Link
                 to="/ripple-explorer"
-                className="bg-[#0D9488] hover:bg-[#0F766E] text-white border-transparent text-xs font-medium gap-1.5 shrink-0 inline-flex items-center px-3.5 py-1.5 rounded-lg shadow-xs"
+                className="bg-[#0D9488] hover:bg-[#0F766E] text-white border-transparent text-xs font-medium gap-1.5 shrink-0 inline-flex items-center px-3.5 py-1.5 rounded-lg shadow-xs transition-colors cursor-pointer"
               >
                 <span>{t("ripple.launchExplorer", "Launch Explorer")}</span>
                 <ArrowRight className="size-3.5" />
@@ -69,27 +71,31 @@ export function CivicRipplePanel() {
         </div>
 
         {/* Quantified Impact Banner */}
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3.5 border-t border-[#222222]">
-          <div className="p-3 rounded-xl border border-[#222222] bg-[#0E0E0E] flex items-center gap-3 text-xs text-[#A1A1AA]">
-            <div className="p-2 rounded-lg bg-[#251A0A] text-[#F59E0B] border border-[#F59E0B]/20 shrink-0">
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3.5 border-t border-[#1A1A1A]">
+          <div className="p-3.5 rounded-xl border border-[#191919] bg-[#0C0C0C] flex items-center gap-3 text-xs text-[#A1A1AA]">
+            <div className="p-2 rounded-lg bg-[#251A0A]/80 text-[#F59E0B] border border-[#F59E0B]/20 shrink-0">
               <Zap className="size-4" />
             </div>
             <div className="min-w-0">
               <span className="text-[10px] uppercase text-[#71717A] font-semibold tracking-wider block">
-                {t("ripple.preventedLoss", "Prevented Loss")}
+                {t("ripple.preventedLoss", "Projected Damage (Model):")}
               </span>
-              <span className="text-sm sm:text-base text-[#F8FAFC] font-bold font-mono">{t("ripple.incidentPreventedLoss", incident.preventedLoss)}</span>
+              <span className="text-sm sm:text-base text-[#F8FAFC] font-bold font-mono">
+                {t("ripple.incidentPreventedLoss", incident.preventedLoss)}
+              </span>
             </div>
           </div>
-          <div className="p-3 rounded-xl border border-[#222222] bg-[#0E0E0E] flex items-center gap-3 text-xs text-[#A1A1AA]">
-            <div className="p-2 rounded-lg bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/30 shrink-0">
+          <div className="p-3.5 rounded-xl border border-[#191919] bg-[#0C0C0C] flex items-center gap-3 text-xs text-[#A1A1AA]">
+            <div className="p-2 rounded-lg bg-[#0D2926]/80 text-[#2DD4BF] border border-[#0D9488]/25 shrink-0">
               <ShieldCheck className="size-4" />
             </div>
             <div className="min-w-0">
               <span className="text-[10px] uppercase text-[#71717A] font-semibold tracking-wider block">
-                {t("ripple.transitImpact", "Transit Impact")}
+                {t("ripple.transitImpact", "Projected Transit Impact:")}
               </span>
-              <span className="text-sm sm:text-base text-[#F8FAFC] font-bold font-mono">{t("ripple.incidentTimeSaved", incident.timeSaved)}</span>
+              <span className="text-sm sm:text-base text-[#F8FAFC] font-bold font-mono">
+                {t("ripple.incidentTimeSaved", incident.timeSaved)}
+              </span>
             </div>
           </div>
         </div>
@@ -99,7 +105,7 @@ export function CivicRipplePanel() {
       <CardContent className="p-5 sm:p-6 bg-[#0A0A0A]">
         <div className="text-xs font-medium text-[#71717A] uppercase tracking-wider mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <span>{t("ripple.containmentTitle", "Cascading Multi-Sector Failure Containment")}</span>
-          <span className="text-[11px] text-[#A1A1AA] normal-case">
+          <span className="text-[11px] text-[#A1A1AA] normal-case font-mono">
             {t("ripple.linkedNodes", "4 Linked Department Nodes")}
           </span>
         </div>
@@ -114,8 +120,8 @@ export function CivicRipplePanel() {
                 key={stage.step}
                 className={`relative rounded-xl p-4 border transition-all flex flex-col justify-between h-full ${
                   isRoot
-                    ? "bg-[#0A1615] border-[#0D9488]/40 shadow-xs ring-1 ring-[#0D9488]/20"
-                    : "bg-[#0F0F0F] border-[#222222] hover:border-[#333333]"
+                    ? "bg-[#0A1615] border-[#0D9488]/35 shadow-xs"
+                    : "bg-[#0C0C0C] border-[#1C1C1C] hover:border-[#282828]"
                 }`}
               >
                 <div>
@@ -126,7 +132,7 @@ export function CivicRipplePanel() {
                         className={`size-6 rounded-lg flex items-center justify-center shrink-0 ${
                           isRoot
                             ? "bg-[#0D9488] text-white shadow-xs"
-                            : "bg-[#1A1A1A] text-[#A1A1AA] border border-[#262626]"
+                            : "bg-[#141414] text-[#A1A1AA] border border-[#222222]"
                         }`}
                       >
                         <Icon className="size-3.5" />
@@ -140,7 +146,7 @@ export function CivicRipplePanel() {
                       className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${
                         isRoot
                           ? "bg-[#0D2926] text-[#2DD4BF] border-[#0D9488]/30"
-                          : "bg-[#171717] text-[#A1A1AA] border-[#262626]"
+                          : "bg-[#141414] text-[#A1A1AA] border-[#222222]"
                       }`}
                     >
                       {t(`ripple.cascade${stage.status}`, tStatus(stage.status))}
@@ -149,7 +155,10 @@ export function CivicRipplePanel() {
 
                   {/* Title & Department */}
                   <div className="min-h-[2.75rem]">
-                    <h4 className="text-xs font-semibold text-[#F8FAFC] line-clamp-1" title={t(`ripple.stage${stage.step}Title`, stage.title)}>
+                    <h4
+                      className="text-xs font-semibold text-[#F8FAFC] line-clamp-1"
+                      title={t(`ripple.stage${stage.step}Title`, stage.title)}
+                    >
                       {t(`ripple.stage${stage.step}Title`, stage.title)}
                     </h4>
                     <p className="text-[11px] font-medium text-[#14B8A6] mt-0.5 truncate">
@@ -176,11 +185,16 @@ export function CivicRipplePanel() {
         </div>
 
         {/* Narrative Footer */}
-        <div className="mt-4 p-3.5 rounded-xl bg-[#0E0E0E] border border-[#222222] flex items-start sm:items-center gap-3 text-xs text-[#A1A1AA]">
+        <div className="mt-4 p-3.5 rounded-xl bg-[#0C0C0C] border border-[#1A1A1A] flex items-start sm:items-center gap-3 text-xs text-[#A1A1AA]">
           <Sparkles className="size-4 text-[#14B8A6] shrink-0 mt-0.5 sm:mt-0" />
           <span className="leading-relaxed">
-            <strong className="text-[#F8FAFC] font-semibold">{t("ripple.actionSynthesisTitle", "Civic Action Synthesis:")}</strong>{" "}
-            {t("ripple.actionSynthesisDesc", "By correlating citizen moisture reports with acoustic water telemetry, CivicPulse AI dispatched synchronized road excavation before pavement collapse occurred.")}
+            <strong className="text-[#F8FAFC] font-semibold">
+              {t("ripple.actionSynthesisTitle", "Civic Action Synthesis:")}
+            </strong>{" "}
+            {t(
+              "ripple.actionSynthesisDesc",
+              "By correlating citizen moisture reports with acoustic water telemetry, CivicPulse AI dispatched synchronized road excavation before pavement collapse occurred."
+            )}
           </span>
         </div>
       </CardContent>

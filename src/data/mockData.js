@@ -139,9 +139,9 @@ export const MOCK_RIPPLE_INCIDENT = {
   title: "Multi-Agency Cascade: Downtown Water Main Breach",
   originSector: "Water & Hydrology",
   location: "4th & Elm Avenue, Ward 4",
-  confidenceScore: "98% AI Pattern Match",
-  preventedLoss: "$145,000 estimated secondary damages",
-  timeSaved: "4.5 hours public transit delay averted",
+  confidenceScore: "98% Simulated Pattern Match",
+  preventedLoss: "$145,000 projected secondary loss (simulated model)",
+  timeSaved: "4.5h potential transit delay (simulated detour estimate)",
   stages: [
     {
       step: 1,
