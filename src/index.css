@@ -114,6 +114,34 @@ body {
   scrollbar-color: #222222 transparent;
 }
 
+/* Dark theme browser autofill styling: retains dark background, readable text & consistent border */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #121212 inset !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+  caret-color: #F8FAFC !important;
+  transition: background-color 50000s ease-in-out 0s;
+  border-color: #292929 !important;
+}
+
+input:-webkit-autofill:focus {
+  border-color: #0D9488 !important;
+  -webkit-box-shadow: 0 0 0 1000px #121212 inset, 0 0 0 1px #0D9488 !important;
+  box-shadow: 0 0 0 1000px #121212 inset, 0 0 0 1px #0D9488 !important;
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 #root {
   min-height: 100vh;
   width: 100%;
