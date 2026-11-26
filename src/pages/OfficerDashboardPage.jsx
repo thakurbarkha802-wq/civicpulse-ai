@@ -28,6 +28,7 @@ export function OfficerDashboardPage() {
   const [complaints, setComplaints] = useState(() => getCitizenComplaints())
   const [selectedComplaint, setSelectedComplaint] = useState(null)
   const [investigationOpen, setInvestigationOpen] = useState(false)
+  const [activeModalTab, setActiveModalTab] = useState("ai")
   const [auditLogs, setAuditLogs] = useState(() => getOfficerAuditLogs())
 
   const reloadData = () => {
@@ -35,8 +36,9 @@ export function OfficerDashboardPage() {
     setAuditLogs(getOfficerAuditLogs())
   }
 
-  const handleOpenInvestigation = (complaint) => {
+  const handleOpenInvestigation = (complaint, mode = "ai") => {
     setSelectedComplaint(complaint)
+    setActiveModalTab(mode === "ai" ? "ai" : "ripple")
     setInvestigationOpen(true)
   }
 
@@ -270,6 +272,7 @@ export function OfficerDashboardPage() {
         open={investigationOpen}
         onOpenChange={setInvestigationOpen}
         onComplaintUpdated={handleComplaintUpdated}
+        initialTab={activeModalTab}
       />
     </div>
   )

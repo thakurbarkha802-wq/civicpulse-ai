@@ -101,8 +101,10 @@ export function Sidebar({ onNavigate, className = "" }) {
   const { t } = useLanguage()
   const { user } = useAuth()
 
+  const userRole = user?.role ? String(user.role).trim().toLowerCase() : null
+
   const visibleRoleItems = ROLE_NAV_ITEMS.filter(
-    (item) => !item.roles || (user && item.roles.includes(user.role))
+    (item) => !item.roles || (userRole && item.roles.map((r) => r.toLowerCase()).includes(userRole))
   )
 
   const renderNavItem = (item) => {

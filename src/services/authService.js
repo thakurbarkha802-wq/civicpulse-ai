@@ -14,18 +14,16 @@ let _demoAllowedOverride = null
 
 /**
  * Returns whether Demo Mode is permitted in the current environment.
- * Demo Mode is explicitly permitted ONLY in development environments or when
- * VITE_ENABLE_DEMO_AUTH="true" is deliberately configured.
- * In strict production builds, silent fallback to demo accounts is completely disabled.
+ * Demo Mode is explicitly permitted ONLY when VITE_ENABLE_DEMO_AUTH="true" is configured.
+ * Development mode (DEV/MODE=development) alone does NOT enable demo fallback.
+ * Setting VITE_ENABLE_DEMO_AUTH="false" explicitly disables demo fallback under all conditions.
  */
 export function isDemoAllowed() {
   if (_demoAllowedOverride !== null) return _demoAllowedOverride
-  return Boolean(
-    (typeof import.meta !== "undefined" && import.meta.env?.VITE_ENABLE_DEMO_AUTH === "true") ||
-    (typeof import.meta !== "undefined" && (import.meta.env?.MODE === "development" || import.meta.env?.DEV)) ||
-    (typeof process !== "undefined" && process.env?.VITE_ENABLE_DEMO_AUTH === "true") ||
-    (typeof process !== "undefined" && process.env?.NODE_ENV !== "production")
-  )
+  const envVal =
+    (typeof import.meta !== "undefined" && import.meta.env?.VITE_ENABLE_DEMO_AUTH) ||
+    (typeof process !== "undefined" && process.env?.VITE_ENABLE_DEMO_AUTH)
+  return envVal === "true"
 }
 
 /**
@@ -89,17 +87,92 @@ export async function checkBackendHealth() {
 }
 
 /**
+ * Normalizes a server-provided role string to lowercase standard format.
+ * Returns null if role is not recognized as a valid municipal role.
+ */
+export function normalizeRole(role) {
+  if (!role || typeof role !== "string") return null
+  const cleaned = role.trim().toLowerCase()
+  if (cleaned === "officer" || cleaned === "admin" || cleaned === "citizen") {
+    return cleaned
+  }
+  return null
+}
+
+/**
+ * Normalizes an authoritative user profile returned by the backend.
+ * Safely extracts user attributes from nested or flat structures and normalizes the role.
+ */
+export function normalizeUserProfile(rawUser, fallbackEmail = "") {
+  if (!rawUser || typeof rawUser !== "object") return null
+  const source = rawUser.user || rawUser.profile || rawUser
+  const role = normalizeRole(source.role || source.user_role || source.role_name)
+
+  const email = (source.email || fallbackEmail || "").trim().toLowerCase()
+  const name = source.name || source.full_name || source.display_name || (email ? email.split("@")[0] : "Authenticated User")
+  const id = source.id || source.user_id || source.uuid || (email ? `usr-${email}` : `usr-${Date.now()}`)
+
+  return {
+    id,
+    name,
+    email,
+    role, // strictly normalized ("officer", "admin", "citizen", or null)
+    ward: source.ward || null,
+    department: source.department || null,
+    designation: source.designation || (role ? `${role.charAt(0).toUpperCase() + role.slice(1)} Officer` : null),
+    badgeNumber: source.badgeNumber || source.badge_number || null,
+    phone: source.phone || source.phone_number || null,
+    initials:
+      source.initials ||
+      (name
+        ? name
+            .split(" ")
+            .map((p) => p[0])
+            .filter(Boolean)
+            .slice(0, 2)
+            .join("")
+            .toUpperCase()
+        : "CP"),
+  }
+}
+
+/**
+ * Fetches authoritative user profile from GET /api/auth/me using Bearer token.
+ */
+export async function fetchCurrentUser(token) {
+  if (!token) return null
+  try {
+    const res = await fetch(`${API_BASE}/auth/me`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+    })
+    if (!res.ok) return null
+    const data = await res.json().catch(() => null)
+    if (!data) return null
+    return normalizeUserProfile(data)
+  } catch {
+    return null
+  }
+}
+
+/**
  * Login user via backend API or fallback to verified demo accounts.
  */
 export async function loginUser(email, password) {
   const cleanEmail = (email || "").trim().toLowerCase()
-  const cleanPass = (password || "").trim()
+  // Keep email normalized with trim and lowercase.
+  // Password MUST be sent exactly as entered - do not trim, lowercase, or mutate it.
+  const rawPass = password != null ? String(password) : ""
 
-  if (!cleanEmail || !cleanPass) {
+  if (!cleanEmail || rawPass.length === 0) {
     throw new Error("Email and password are required.")
   }
 
-  // 1. Attempt real backend authentication first if available
+  // 1. Attempt real backend authentication first
   try {
     const response = await fetch(`${API_BASE}/auth/login`, {
       method: "POST",
@@ -107,38 +180,83 @@ export async function loginUser(email, password) {
         "Content-Type": "application/json",
       },
       credentials: "include", // Supports secure HttpOnly cookies
-      body: JSON.stringify({ email: cleanEmail, password: cleanPass }),
+      body: JSON.stringify({ email: cleanEmail, password: rawPass }),
     })
 
     if (response.ok) {
       const data = await response.json()
-      const user = data.user || data
       // Preserve JWT token according to backend contract
       const token = data.access_token || data.token || null
-      saveSession(user, false, token)
-      return { user, isDemo: false, token }
-    } else if (response.status === 401 || response.status === 403) {
-      const err = await response.json().catch(() => ({}))
-      const customErr = new Error(err.detail || err.message || "Invalid credentials.")
+
+      // Check if authoritative user profile was provided directly in login response
+      let authoritativeUser = null
+      if (data.user && typeof data.user === "object") {
+        authoritativeUser = normalizeUserProfile(data.user, cleanEmail)
+      } else if (data.role || data.user_role) {
+        authoritativeUser = normalizeUserProfile(data, cleanEmail)
+      }
+
+      // If user profile or valid role is missing, hydrate from GET /api/auth/me with Bearer token
+      if ((!authoritativeUser || !authoritativeUser.role) && token) {
+        const meUser = await fetchCurrentUser(token)
+        if (meUser) {
+          authoritativeUser = {
+            ...(authoritativeUser || {}),
+            ...meUser,
+          }
+        }
+      }
+
+      // If still missing full profile, initialize base unclassified object preserving known email
+      if (!authoritativeUser) {
+        authoritativeUser = {
+          id: data.id || `usr-${cleanEmail}`,
+          name: cleanEmail.split("@")[0],
+          email: cleanEmail,
+          role: null, // Unclassified until verified by server
+        }
+      }
+
+      saveSession(authoritativeUser, false, token)
+      return { user: authoritativeUser, isDemo: false, token }
+    } else {
+      // Handle all non-success HTTP responses (400, 401, 403, 404, 422, 500, etc.)
+      const errData = await response.json().catch(() => ({}))
+      const message =
+        errData.detail ||
+        errData.message ||
+        (response.status === 401
+          ? "Invalid credentials."
+          : `Authentication failed (HTTP ${response.status}).`)
+      const customErr = new Error(message)
       customErr.statusError = true
+      customErr.status = response.status
       throw customErr
     }
   } catch (netErr) {
-    // If it was a real 401/403 status error from backend, rethrow it
+    // If it was any HTTP status error returned by the backend, NEVER fall through to demo!
     if (netErr.statusError) {
       throw netErr
     }
-    // If Demo Mode is not allowed in this environment (e.g. production), NEVER fall back!
-    if (!isDemoAllowed()) {
+
+    // Network / connectivity failure:
+    // Only fall through to demo accounts if:
+    // 1. Demo mode is explicitly permitted (VITE_ENABLE_DEMO_AUTH="true")
+    // 2. AND the email corresponds to a demo account or stored demo citizen
+    const isDemoEmail =
+      Object.values(DEMO_ACCOUNTS).some(acc => acc.email.toLowerCase() === cleanEmail) ||
+      getStoredRegisteredCitizens().some(c => c.email.toLowerCase() === cleanEmail)
+
+    if (!isDemoAllowed() || !isDemoEmail) {
       throw new Error(
-        "Authentication service is currently unreachable. Please check your network connection or contact municipal IT support.",
+        `Unable to connect to authentication server at ${API_BASE}. Please verify backend availability or network connection.`,
         { cause: netErr }
       )
     }
-    // Network unavailable in dev/demo environment: proceed with demo validation below
+    // Proceed to demo validation below only for recognized demo accounts when explicitly allowed
   }
 
-  // 2. Demo accounts validation (ONLY permitted if isDemoAllowed() is true)
+  // 2. Demo accounts validation (ONLY reached when demo mode is explicitly enabled AND matching a demo persona)
   if (!isDemoAllowed()) {
     throw new Error("Demo authentication is disabled in this environment.")
   }
@@ -147,7 +265,7 @@ export async function loginUser(email, password) {
     if (account.email.toLowerCase() === cleanEmail) {
       // Demo password convention: <role>123 or password123
       const validPass = `${roleKey}123`
-      if (cleanPass === validPass || cleanPass === "password123" || cleanPass === "admin123" || cleanPass === "civicpulse123") {
+      if (rawPass === validPass || rawPass === "password123" || rawPass === "admin123" || rawPass === "civicpulse123") {
         saveSession(account, true)
         return { user: account, isDemo: true }
       } else {
@@ -160,7 +278,7 @@ export async function loginUser(email, password) {
   const registeredCitizens = getStoredRegisteredCitizens()
   const matchingCitizen = registeredCitizens.find(c => c.email.toLowerCase() === cleanEmail)
   if (matchingCitizen) {
-    if (matchingCitizen.password === cleanPass) {
+    if (matchingCitizen.password === rawPass) {
       const { password: _, ...safeUser } = matchingCitizen
       saveSession(safeUser, true)
       return { user: safeUser, isDemo: true }
@@ -179,7 +297,7 @@ export async function loginUser(email, password) {
 export async function registerCitizen({ name, email, phone, password }) {
   const cleanName = (name || "").trim()
   const cleanEmail = (email || "").trim().toLowerCase()
-  const cleanPass = (password || "").trim()
+  const rawPass = password != null ? String(password) : ""
 
   if (!cleanName || cleanName.length < 3) {
     throw new Error("Full name must be at least 3 characters.")
@@ -187,7 +305,7 @@ export async function registerCitizen({ name, email, phone, password }) {
   if (!cleanEmail || !cleanEmail.includes("@")) {
     throw new Error("A valid email address is required.")
   }
-  if (!cleanPass || cleanPass.length < 6) {
+  if (!rawPass || rawPass.length < 6) {
     throw new Error("Password must be at least 6 characters.")
   }
 
@@ -203,7 +321,7 @@ export async function registerCitizen({ name, email, phone, password }) {
         name: cleanName,
         email: cleanEmail,
         phone: phone ? phone.trim() : null,
-        password: cleanPass,
+        password: rawPass,
         role: "citizen", // Explicitly lock role to citizen
       }),
     })
@@ -218,21 +336,22 @@ export async function registerCitizen({ name, email, phone, password }) {
       const err = await response.json().catch(() => ({}))
       const customErr = new Error(err.detail || err.message || "Registration failed on server.")
       customErr.statusError = true
+      customErr.status = response.status
       throw customErr
     }
   } catch (netErr) {
-    // If backend returned a specific HTTP error (e.g. duplicate email), rethrow
+    // If backend returned an HTTP error, never fall through to demo!
     if (netErr.statusError) {
       throw netErr
     }
     // If Demo Mode is not allowed in this environment, NEVER fall back!
     if (!isDemoAllowed()) {
       throw new Error(
-        "Registration service is currently unreachable. Please verify your connection or try again later.",
+        `Registration service is currently unreachable at ${API_BASE}. Please verify your connection or try again later.`,
         { cause: netErr }
       )
     }
-    // Network unavailable in dev/demo environment: fall through to demo registration
+    // Network unavailable in demo environment: fall through to demo registration
   }
 
   if (!isDemoAllowed()) {
@@ -263,7 +382,7 @@ export async function registerCitizen({ name, email, phone, password }) {
     ward: "Ward 4 • Central District",
     designation: "Citizen Resident",
     initials,
-    password: cleanPass,
+    password: rawPass,
   }
 
   registeredCitizens.push(newCitizen)
@@ -391,4 +510,7 @@ export const authService = {
   getAuthToken,
   isDemoAllowed,
   setDemoAllowedForTesting,
+  fetchCurrentUser,
+  normalizeRole,
+  normalizeUserProfile,
 }

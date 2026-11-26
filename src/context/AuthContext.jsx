@@ -7,6 +7,7 @@ import {
   getSavedSession,
   saveSession,
   clearSession,
+  fetchCurrentUser,
   DEMO_ACCOUNTS,
 } from "@/services/authService"
 
@@ -18,14 +19,36 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
   const [authError, setAuthError] = useState(null)
 
-  // Initialize session from storage
+  // Initialize session from storage and re-hydrate if token exists but role is missing
   useEffect(() => {
-    try {
-      const { user: savedUser, isDemo } = getSavedSession()
-      setUser(savedUser)
-      setIsDemoMode(isDemo)
-    } finally {
-      setLoading(false)
+    let isMounted = true
+    const initSession = async () => {
+      try {
+        const { user: savedUser, isDemo, token } = getSavedSession()
+        if (isMounted) {
+          setUser(savedUser)
+          setIsDemoMode(isDemo)
+        }
+
+        // If real authenticated session has token but role is missing or unverified, hydrate from /api/auth/me
+        if (!isDemo && token && (!savedUser || !savedUser.role)) {
+          const freshProfile = await fetchCurrentUser(token)
+          if (isMounted && freshProfile && freshProfile.role) {
+            const mergedUser = {
+              ...(savedUser || {}),
+              ...freshProfile,
+            }
+            setUser(mergedUser)
+            saveSession(mergedUser, false, token)
+          }
+        }
+      } finally {
+        if (isMounted) setLoading(false)
+      }
+    }
+    initSession()
+    return () => {
+      isMounted = false
     }
   }, [])
 

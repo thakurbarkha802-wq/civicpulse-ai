@@ -12,6 +12,7 @@ import {
   SlidersHorizontal,
   ChevronRight,
   Inbox,
+  Sparkles,
 } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -256,12 +257,20 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                       </div>
                     )}
 
-                    {/* Action Button */}
-                    <div className="pt-2.5 border-t border-[#1A1A1A]">
+                    {/* Action Buttons */}
+                    <div className="pt-2.5 border-t border-[#1A1A1A] flex items-center gap-2">
                       <Button
                         size="sm"
-                        onClick={() => onSelectComplaint(item)}
-                        className="w-full h-9 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold gap-1.5 inline-flex items-center justify-center transition-all shadow-xs cursor-pointer"
+                        onClick={() => onSelectComplaint(item, "ai")}
+                        className="flex-1 h-9 rounded-lg bg-[#0D2926] hover:bg-[#0D9488] text-[#2DD4BF] hover:text-white border border-[#0D9488]/40 text-xs font-semibold gap-1.5 inline-flex items-center justify-center transition-all shadow-xs cursor-pointer"
+                      >
+                        <Sparkles className="size-3 text-[#2DD4BF]" />
+                        <span>{t("officer.btnAnalyseComplaint", "Analyse")}</span>
+                      </Button>
+                      <Button
+                        size="sm"
+                        onClick={() => onSelectComplaint(item, "investigate")}
+                        className="flex-1 h-9 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-semibold gap-1.5 inline-flex items-center justify-center transition-all shadow-xs cursor-pointer"
                       >
                         <span>{t("officer.btnStartInvestigation", "Investigate")}</span>
                         <ChevronRight className="size-3.5" />
@@ -350,16 +359,27 @@ export function InvestigationQueue({ complaints = [], onSelectComplaint }) {
                           )}
                         </td>
 
-                        {/* Action Button */}
+                        {/* Action Buttons */}
                         <td className="py-3 px-4 text-right whitespace-nowrap">
-                          <Button
-                            size="sm"
-                            onClick={() => onSelectComplaint(item)}
-                            className="text-xs h-7 px-3 border border-[#222222] bg-[#141414] hover:bg-[#1C1C1C] text-[#F8FAFC] gap-1 rounded-lg cursor-pointer transition-colors"
-                          >
-                            <span>{t("officer.btnStartInvestigation", "Investigate")}</span>
-                            <ChevronRight className="size-3" />
-                          </Button>
+                          <div className="flex items-center justify-end gap-1.5">
+                            <Button
+                              size="sm"
+                              onClick={() => onSelectComplaint(item, "ai")}
+                              className="text-[11px] h-7 px-2.5 bg-[#0D2926] hover:bg-[#0D9488] text-[#2DD4BF] hover:text-white border border-[#0D9488]/30 gap-1 rounded-lg cursor-pointer transition-colors"
+                              title="Run Live AI Complaint Analysis"
+                            >
+                              <Sparkles className="size-3 text-[#2DD4BF]" />
+                              <span>{t("officer.btnAnalyseComplaint", "Analyse")}</span>
+                            </Button>
+                            <Button
+                              size="sm"
+                              onClick={() => onSelectComplaint(item, "investigate")}
+                              className="text-xs h-7 px-3 border border-[#222222] bg-[#141414] hover:bg-[#1C1C1C] text-[#F8FAFC] gap-1 rounded-lg cursor-pointer transition-colors"
+                            >
+                              <span>{t("officer.btnStartInvestigation", "Investigate")}</span>
+                              <ChevronRight className="size-3" />
+                            </Button>
+                          </div>
                         </td>
                       </tr>
                     )

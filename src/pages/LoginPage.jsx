@@ -47,7 +47,7 @@ export function LoginPage() {
       setError(t("auth.errEmailRequired", "Email address is required."))
       return
     }
-    if (!password.trim()) {
+    if (password === "" || password === undefined || password === null) {
       setError(t("auth.errPassRequired", "Password is required."))
       return
     }

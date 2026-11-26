@@ -15,6 +15,8 @@ import {
   MessageSquare,
   AlertCircle,
   X,
+  Sparkles,
+  Network,
 } from "lucide-react"
 import {
   Dialog,
@@ -25,6 +27,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { StatusBadge } from "@/components/common/StatusBadge"
 import { CivicRippleWorkspace } from "./CivicRippleWorkspace"
+import { AiAnalysisPanel } from "./AiAnalysisPanel"
 import {
   CITIZEN_STATUSES,
   CITIZEN_SEVERITIES,
@@ -43,9 +46,10 @@ const DEPARTMENTS = [
   "Municipal Public Safety & Traffic Bureau",
 ]
 
-function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
+function InvestigationContent({ complaint, onOpenChange, onUpdated, initialTab = "ai" }) {
   const { t, tStatus, tPriority, tCategory, tWard, tDepartment } = useLanguage()
   const { user } = useAuth()
+  const [rightTab, setRightTab] = useState(initialTab || "ai")
   const [status, setStatus] = useState(complaint.status)
   const [assignedDepartment, setAssignedDepartment] = useState(
     complaint.assignedDepartment || DEPARTMENTS[0]
@@ -154,6 +158,19 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
             </span>
           </div>
           <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setRightTab("ai")}
+              className={`h-7 text-xs px-2.5 rounded-lg gap-1.5 font-medium transition-all cursor-pointer border ${
+                rightTab === "ai"
+                  ? "bg-[#0D2926] text-[#2DD4BF] border-[#0D9488]/50 shadow-xs"
+                  : "bg-[#141414] hover:bg-[#1C1C1C] text-[#A1A1AA] hover:text-[#F8FAFC] border-[#222222]"
+              }`}
+            >
+              <Sparkles className="size-3 text-[#2DD4BF]" />
+              <span>{t("officer.btnAnalyseComplaint", "Analyse")}</span>
+            </Button>
             <span className="text-xs text-[#A1A1AA] font-mono">
               {t("officer.colSeverity", "Severity")}: {tPriority(complaint.priority)}
             </span>
@@ -430,14 +447,46 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated }) {
             </form>
           </div>
 
-          {/* RIGHT COLUMN: Civic Ripple Investigation Workspace */}
-          <div className="lg:col-span-6 space-y-5 min-w-0">
-            <section aria-label="Civic Ripple Workspace" className="min-w-0">
-              <CivicRippleWorkspace
-                complaint={complaint}
-                onRelationshipReviewed={handleRelationshipReviewed}
-              />
-            </section>
+          {/* RIGHT COLUMN: AI Analysis & Civic Ripple Investigation Workspace */}
+          <div className="lg:col-span-6 space-y-4 min-w-0">
+            {/* Sub-Tab Selector */}
+            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#080808] border border-[#1C1C1C]">
+              <button
+                type="button"
+                onClick={() => setRightTab("ai")}
+                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  rightTab === "ai"
+                    ? "bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/40 shadow-xs"
+                    : "text-[#71717A] hover:text-[#A1A1AA]"
+                }`}
+              >
+                <Sparkles className="size-3.5" />
+                <span>{t("officer.tabAiAnalysis", "AI Analysis (Backend)")}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRightTab("ripple")}
+                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  rightTab === "ripple"
+                    ? "bg-[#141414] text-[#F8FAFC] border border-[#282828] shadow-xs"
+                    : "text-[#71717A] hover:text-[#A1A1AA]"
+                }`}
+              >
+                <Network className="size-3.5" />
+                <span>{t("officer.tabRippleWorkspace", "Civic Ripple Workspace")}</span>
+              </button>
+            </div>
+
+            {rightTab === "ai" ? (
+              <AiAnalysisPanel complaint={complaint} />
+            ) : (
+              <section aria-label="Civic Ripple Workspace" className="min-w-0">
+                <CivicRippleWorkspace
+                  complaint={complaint}
+                  onRelationshipReviewed={handleRelationshipReviewed}
+                />
+              </section>
+            )}
           </div>
 
         </div>
@@ -465,7 +514,10 @@ export function ComplaintInvestigationModal({
   open,
   onOpenChange,
   onUpdated,
+  onComplaintUpdated,
+  initialTab = "ai",
 }) {
+  const handleUpdate = onUpdated || onComplaintUpdated
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {complaint && (
@@ -473,7 +525,8 @@ export function ComplaintInvestigationModal({
           key={`${complaint.id}-${complaint.status}-${complaint.timeline?.length || 0}`}
           complaint={complaint}
           onOpenChange={onOpenChange}
-          onUpdated={onUpdated}
+          onUpdated={handleUpdate}
+          initialTab={initialTab}
         />
       )}
     </Dialog>

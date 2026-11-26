@@ -290,7 +290,7 @@ export function TopNav() {
                   {user?.name || (isDemoMode ? "Civic Operator" : "Authenticated User")}
                 </span>
                 <span className="text-[10px] text-[#71717A] whitespace-nowrap">
-                  {user?.designation || (user?.role ? user.role.toUpperCase() : "Staff")}
+                  {user?.designation || (user?.role ? `${user.role.toUpperCase()} Portal` : "Unclassified Access")}
                 </span>
               </div>
             </Button>
@@ -309,7 +309,12 @@ export function TopNav() {
                   <p className="text-[11px] text-[#71717A]">{user?.email || "session@civicpulse.org"}</p>
                   <span className="inline-flex items-center gap-1 text-[10px] text-[#14B8A6] font-medium mt-1">
                     <ShieldCheck className="size-3" />
-                    {isDemoMode ? `DEMO ${user?.role ? user.role.toUpperCase() : "PERSONA"}` : (user?.role ? user.role.toUpperCase() : "MUNICIPAL")} • {user?.ward || user?.department || "Civic Authority"}
+                    {isDemoMode
+                      ? `DEMO ${user?.role ? user.role.toUpperCase() : "PERSONA"}`
+                      : user?.role
+                      ? user.role.toUpperCase()
+                      : "UNCLASSIFIED"}
+                    {user?.ward || user?.department ? ` • ${user?.ward || user?.department}` : ""}
                   </span>
                 </div>
               </DropdownMenuLabel>
