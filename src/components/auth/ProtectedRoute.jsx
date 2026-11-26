@@ -1,13 +1,14 @@
 import { Navigate, useLocation, Outlet } from "react-router-dom"
 import { useAuth } from "@/context/AuthContext"
+import { AccessDeniedPage } from "@/pages/AccessDeniedPage"
 
 /**
  * Route wrapper that ensures the user is authenticated and possesses the required role.
  * Redirects unauthenticated users to /login preserving the return destination.
- * Redirects unauthorized roles to their own authorized dashboard.
+ * Displays explicit AccessDeniedPage for unauthorized roles to prevent unauthorized access.
  */
 export function ProtectedRoute({ allowedRoles = null, children = null }) {
-  const { user, loading, getDefaultRouteForRole, hasRole } = useAuth()
+  const { user, loading, hasRole } = useAuth()
   const location = useLocation()
 
   if (loading) {
@@ -26,10 +27,9 @@ export function ProtectedRoute({ allowedRoles = null, children = null }) {
     return <Navigate to="/login" state={{ from: location }} replace />
   }
 
-  // Check role authorization
+  // Check role authorization strictly
   if (allowedRoles && !hasRole(allowedRoles)) {
-    const authorizedHome = getDefaultRouteForRole(user.role)
-    return <Navigate to={authorizedHome} replace />
+    return <AccessDeniedPage requiredRole={Array.isArray(allowedRoles) ? allowedRoles.join(" or ") : allowedRoles} />
   }
 
   return children ? children : <Outlet />

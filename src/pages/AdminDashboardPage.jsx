@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect, useCallback } from "react"
 import { Link } from "react-router-dom"
 import {
   Landmark,
@@ -33,6 +33,7 @@ import {
   CITIZEN_STATUSES,
   MUNICIPAL_DEPARTMENTS,
 } from "@/data/citizenData"
+import { dashboardService } from "@/services/dashboardService"
 import { useLanguage } from "@/context/LanguageContext"
 import { useAuth } from "@/context/AuthContext"
 
@@ -48,6 +49,8 @@ export function AdminDashboardPage() {
   const { user } = useAuth()
   const [complaints, setComplaints] = useState(() => getCitizenComplaints())
   const [auditLogs, setAuditLogs] = useState(() => getOfficerAuditLogs())
+  const [backendAdminData, setBackendAdminData] = useState(null)
+  const [isLiveApi, setIsLiveApi] = useState(false)
   const [activeTab, setActiveTab] = useState("command")
 
   // Assignment workflow state
@@ -57,13 +60,45 @@ export function AdminDashboardPage() {
   const [reassignTarget, setReassignTarget] = useState(null)
   const [reassignOpen, setReassignOpen] = useState(false)
 
-  const reloadData = () => {
+  const reloadData = useCallback(() => {
     setComplaints(getCitizenComplaints())
     setAuditLogs(getOfficerAuditLogs())
-  }
+    dashboardService.getAdminDashboard().then((res) => {
+      if (res && res.success) {
+        setBackendAdminData(res)
+        setIsLiveApi(res.isLiveBackend)
+      }
+    })
+  }, [])
 
-  // Admin KPIs
+  useEffect(() => {
+    let isMounted = true
+    dashboardService.getAdminDashboard().then((res) => {
+      if (isMounted && res && res.success) {
+        setBackendAdminData(res)
+        setIsLiveApi(res.isLiveBackend)
+      }
+    })
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  // Admin KPIs (Merges live backend metrics when available with local baseline)
   const metrics = useMemo(() => {
+    if (backendAdminData?.stats) {
+      return {
+        total: backendAdminData.stats.total_complaints ?? complaints.length,
+        unresolved: backendAdminData.stats.unresolved_complaints ?? complaints.filter((c) => c.status !== "Resolved").length,
+        activeDepts: backendAdminData.departments ? Object.keys(backendAdminData.departments).length : new Set(complaints.map((c) => c.category)).size,
+        evidenceVerified: backendAdminData.stats.evidence_verified ?? complaints.filter(
+          (c) =>
+            c.resolutionEvidence &&
+            (c.resolutionEvidence.verified || c.resolutionEvidence.adminCertified)
+        ).length,
+      }
+    }
+
     const total = complaints.length
     const unresolved = complaints.filter((c) => c.status !== "Resolved").length
     const activeDepts = new Set(complaints.map((c) => c.category)).size
@@ -74,7 +109,7 @@ export function AdminDashboardPage() {
     ).length
 
     return { total, unresolved, activeDepts, evidenceVerified }
-  }, [complaints])
+  }, [complaints, backendAdminData])
 
   // Assignment Queue
   const assignmentQueue = useMemo(() => {
@@ -142,9 +177,14 @@ export function AdminDashboardPage() {
           <h2 className="text-xl md:text-2xl font-bold text-[#F8FAFC] tracking-tight mt-0.5">
             {t("admin.headerTitle", "Administrative Command & Governance Centre")}
           </h2>
-          <p className="text-xs md:text-sm text-[#A1A1AA] max-w-2xl leading-relaxed">
-            {t("admin.headerDesc", "Manage department coordination, complaint assignment dispatch, resolution certification, and administrative audit governance.")}
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="text-xs md:text-sm text-[#A1A1AA] max-w-2xl leading-relaxed">
+              {t("admin.headerDesc", "Manage department coordination, complaint assignment dispatch, resolution certification, and administrative audit governance.")}
+            </p>
+            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${isLiveApi ? "bg-[#0D2926] text-[#2DD4BF] border-[#0D9488]/30" : "bg-[#1F1608] text-[#FBBF24] border-[#F59E0B]/30"}`}>
+              {isLiveApi ? "Live Backend Stats" : "Demo Simulation Data"}
+            </span>
+          </div>
         </div>
 
         {/* Role Navigation Switches */}

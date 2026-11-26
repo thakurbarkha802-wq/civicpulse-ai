@@ -34,6 +34,7 @@ import {
   updateComplaint,
   updateAiRelationship,
 } from "@/data/citizenData"
+import { complaintService } from "@/services/complaintService"
 import { useLanguage } from "@/context/LanguageContext"
 import { useAuth } from "@/context/AuthContext"
 
@@ -79,6 +80,12 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated, initialTab =
     e.preventDefault()
     setErrorMsg("")
 
+    // Security & Access Control: Admin has read-only preview; officer mutations are restricted to Officer accounts
+    if (user?.role?.toLowerCase() === "admin") {
+      setErrorMsg("Administrative Oversight Mode: Admin accounts have read-only preview access to the Officer Queue and cannot execute triage mutations.")
+      return
+    }
+
     // Strict Governance Check: Do not mark resolved without resolution evidence
     if (status === "Resolved") {
       if (!resolutionNotes.trim() || !resolutionInspector.trim()) {
@@ -118,6 +125,13 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated, initialTab =
       action: `Investigation Updated: Status → ${status}`,
       details: `Department: ${assignedDepartment}, Field Inspection: ${fieldInspectionRequired ? "YES" : "NO"}. Note: ${newNote || "Routine update."}`,
     }
+
+    // Call backend PATCH /api/officer/complaints/{id}
+    complaintService.updateOfficerComplaint(complaint.id, {
+      status,
+      assigned_department_id: assignedDepartment,
+      note: newNote.trim() || undefined,
+    }).catch((err) => console.warn("Backend update failed, local store retained:", err.message))
 
     const updated = updateComplaint(complaint.id, updates, officerAction)
 
@@ -386,6 +400,32 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated, initialTab =
                         className="w-full p-2.5 rounded-lg border border-[#222222] bg-[#111111] text-xs text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0D9488]"
                       />
                     </div>
+
+                    {/* Backend Multipart Evidence Upload */}
+                    <div className="pt-1">
+                      <label className="text-[11px] font-semibold text-[#F8FAFC] block mb-1">
+                        Upload Inspection Evidence Photo (POST /api/officer/complaints/{complaint.id}/evidence):
+                      </label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0]
+                          if (file) {
+                            complaintService.uploadOfficerEvidence(complaint.id, {
+                              evidence_type: "after",
+                              file,
+                            }).then((res) => {
+                              if (res.success) {
+                                setSuccessMsg("Inspection evidence file uploaded successfully to server.")
+                                setTimeout(() => setSuccessMsg(""), 3500)
+                              }
+                            }).catch((err) => console.warn("Evidence upload error:", err.message))
+                          }
+                        }}
+                        className="block w-full text-xs text-[#71717A] file:mr-2.5 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-[11px] file:font-semibold file:bg-[#0D2926] file:text-[#2DD4BF] hover:file:bg-[#0F766E]/30 cursor-pointer"
+                      />
+                    </div>
                   </div>
                 </div>
               )}
@@ -438,10 +478,15 @@ function InvestigationContent({ complaint, onOpenChange, onUpdated, initialTab =
                 <Button
                   type="submit"
                   size="sm"
-                  className="text-xs bg-[#0D9488] hover:bg-[#0F766E] text-white gap-1.5 rounded-lg shadow-xs cursor-pointer"
+                  disabled={user?.role?.toLowerCase() === "admin"}
+                  className="text-xs bg-[#0D9488] hover:bg-[#0F766E] disabled:opacity-50 disabled:cursor-not-allowed text-white gap-1.5 rounded-lg shadow-xs cursor-pointer"
                 >
                   <Save className="size-3.5" />
-                  <span>{t("officer.btnSaveUpdates", "Save Investigation Updates")}</span>
+                  <span>
+                    {user?.role?.toLowerCase() === "admin"
+                      ? "Read-Only (Admin Preview)"
+                      : t("officer.btnSaveUpdates", "Save Investigation Updates")}
+                  </span>
                 </Button>
               </div>
             </form>

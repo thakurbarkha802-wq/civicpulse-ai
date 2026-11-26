@@ -65,7 +65,7 @@ export default function App() {
                 <Route
                   path="citizen"
                   element={
-                    <ProtectedRoute allowedRoles={["citizen", "officer", "admin"]}>
+                    <ProtectedRoute allowedRoles={["citizen", "admin"]}>
                       <CitizenPortalPage />
                     </ProtectedRoute>
                   }

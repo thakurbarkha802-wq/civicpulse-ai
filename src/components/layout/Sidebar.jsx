@@ -83,7 +83,7 @@ const ROLE_NAV_ITEMS = [
     icon: UserCheck,
     badge: "Public",
     badgeColor: "teal",
-    roles: ["citizen", "officer", "admin"],
+    roles: ["citizen", "admin"],
   },
 ]
 

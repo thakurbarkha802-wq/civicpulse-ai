@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { Link } from "react-router-dom"
 import {
   Plus,
@@ -19,21 +19,47 @@ import { ComplaintSubmissionForm } from "@/components/citizen/ComplaintSubmissio
 import { MyComplaintsList } from "@/components/citizen/MyComplaintsList"
 import { StatusBadge } from "@/components/common/StatusBadge"
 import { ComplaintDetailModal } from "@/components/citizen/ComplaintDetailModal"
-import { getCitizenComplaints } from "@/data/citizenData"
+import { getCitizenComplaints as getFallbackComplaints } from "@/data/citizenData"
+import { complaintService } from "@/services/complaintService"
+import { dashboardService } from "@/services/dashboardService"
 import { useLanguage } from "@/context/LanguageContext"
 import { useAuth } from "@/context/AuthContext"
 
 export function CitizenPortalPage() {
   const { t, tCategory } = useLanguage()
   const { user } = useAuth()
-  const [complaints, setComplaints] = useState(() => getCitizenComplaints())
+  const [complaints, setComplaints] = useState(() => getFallbackComplaints())
+  const [dashboardWelcome, setDashboardWelcome] = useState(null)
   const [activeTab, setActiveTab] = useState("overview")
   const [selectedComplaint, setSelectedComplaint] = useState(null)
   const [detailOpen, setDetailOpen] = useState(false)
+  const [isLiveApi, setIsLiveApi] = useState(false)
 
-  const reloadComplaints = () => {
-    setComplaints(getCitizenComplaints())
-  }
+  const reloadComplaints = useCallback(async () => {
+    const res = await complaintService.getCitizenComplaints()
+    if (res && Array.isArray(res.complaints)) {
+      setComplaints(res.complaints)
+      setIsLiveApi(res.isLiveBackend)
+    }
+  }, [])
+
+  useEffect(() => {
+    let isMounted = true
+    complaintService.getCitizenComplaints().then((res) => {
+      if (isMounted && res && Array.isArray(res.complaints)) {
+        setComplaints(res.complaints)
+        setIsLiveApi(res.isLiveBackend)
+      }
+    })
+    dashboardService.getCitizenDashboard().then((res) => {
+      if (isMounted && res.success && res.welcome) {
+        setDashboardWelcome(res.welcome)
+      }
+    })
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   const handleComplaintSubmitted = (_newRecord) => {
     reloadComplaints()
@@ -74,13 +100,18 @@ export function CitizenPortalPage() {
           </div>
 
           <h2 className="text-xl md:text-2xl font-bold text-[#F8FAFC] tracking-tight">
-            {user?.name
+            {dashboardWelcome || (user?.name
               ? `${t("citizen.welcomePrefix", "Welcome,")} ${user.name}`
-              : t("citizen.welcomeTitle", "Welcome, Citizen Sarah Jenkins")}
+              : t("citizen.welcomeTitle", "Welcome, Citizen Sarah Jenkins"))}
           </h2>
-          <p className="text-xs md:text-sm text-[#A1A1AA] max-w-2xl leading-relaxed">
-            {t("citizen.welcomeDesc", "Report public infrastructure concerns, track municipal field progress, and view verified resolution evidence.")}
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="text-xs md:text-sm text-[#A1A1AA] max-w-2xl leading-relaxed">
+              {t("citizen.welcomeDesc", "Report public infrastructure concerns, track municipal field progress, and view verified resolution evidence.")}
+            </p>
+            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${isLiveApi ? "bg-[#0D2926] text-[#2DD4BF] border-[#0D9488]/30" : "bg-[#1F1608] text-[#FBBF24] border-[#F59E0B]/30"}`}>
+              {isLiveApi ? "Live Backend" : "Demo Data"}
+            </span>
+          </div>
         </div>
 
         {/* Action Controls */}
@@ -338,10 +369,33 @@ export function CitizenPortalPage() {
 
         {/* Tab 3: Complaint Submission Form */}
         <TabsContent value="report" className="m-0 max-w-3xl mx-auto">
-          <ComplaintSubmissionForm
-            onSuccess={handleComplaintSubmitted}
-            onCancel={() => setActiveTab("my-complaints")}
-          />
+          {user?.role?.toLowerCase() === "admin" ? (
+            <div className="bg-[#0A0A0A] border border-[#262626] rounded-2xl p-6 sm:p-8 text-center space-y-4">
+              <div className="size-12 rounded-xl bg-[#1F1608] border border-[#F59E0B]/30 text-[#FBBF24] flex items-center justify-center mx-auto">
+                <ShieldCheck className="size-6" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-bold text-[#F8FAFC]">
+                  Administrative Preview Mode
+                </h3>
+                <p className="text-xs text-[#A1A1AA] max-w-md mx-auto leading-relaxed">
+                  Administrator accounts possess read-only oversight permissions in the Citizen Portal and cannot submit grievances as a resident. Use Admin Command for municipal operations.
+                </p>
+              </div>
+              <Button
+                size="sm"
+                onClick={() => setActiveTab("my-complaints")}
+                className="bg-[#1C1C1C] hover:bg-[#262626] text-[#F8FAFC] text-xs font-semibold"
+              >
+                View Registered Grievances
+              </Button>
+            </div>
+          ) : (
+            <ComplaintSubmissionForm
+              onSuccess={handleComplaintSubmitted}
+              onCancel={() => setActiveTab("my-complaints")}
+            />
+          )}
         </TabsContent>
       </Tabs>
 

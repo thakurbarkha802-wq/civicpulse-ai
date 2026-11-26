@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect, useCallback } from "react"
 import { Link } from "react-router-dom"
 import {
   ShieldAlert,
@@ -16,25 +16,51 @@ import { InvestigationQueue } from "@/components/officer/InvestigationQueue"
 import { DepartmentWorkloadSummary } from "@/components/officer/DepartmentWorkloadSummary"
 import { ComplaintInvestigationModal } from "@/components/officer/ComplaintInvestigationModal"
 import {
-  getCitizenComplaints,
+  getCitizenComplaints as getFallbackComplaints,
   getOfficerAuditLogs,
 } from "@/data/citizenData"
+import { complaintService } from "@/services/complaintService"
+import { dashboardService } from "@/services/dashboardService"
 import { useLanguage } from "@/context/LanguageContext"
 import { useAuth } from "@/context/AuthContext"
 
 export function OfficerDashboardPage() {
   const { t } = useLanguage()
   const { user } = useAuth()
-  const [complaints, setComplaints] = useState(() => getCitizenComplaints())
+  const [complaints, setComplaints] = useState(() => getFallbackComplaints())
+  const [dashboardWelcome, setDashboardWelcome] = useState(null)
   const [selectedComplaint, setSelectedComplaint] = useState(null)
   const [investigationOpen, setInvestigationOpen] = useState(false)
   const [activeModalTab, setActiveModalTab] = useState("ai")
   const [auditLogs, setAuditLogs] = useState(() => getOfficerAuditLogs())
+  const [isLiveApi, setIsLiveApi] = useState(false)
 
-  const reloadData = () => {
-    setComplaints(getCitizenComplaints())
+  const reloadData = useCallback(async () => {
+    const res = await complaintService.getOfficerComplaints()
+    if (res && Array.isArray(res.complaints)) {
+      setComplaints(res.complaints)
+      setIsLiveApi(res.isLiveBackend)
+    }
     setAuditLogs(getOfficerAuditLogs())
-  }
+  }, [])
+
+  useEffect(() => {
+    let isMounted = true
+    complaintService.getOfficerComplaints().then((res) => {
+      if (isMounted && res && Array.isArray(res.complaints)) {
+        setComplaints(res.complaints)
+        setIsLiveApi(res.isLiveBackend)
+      }
+    })
+    dashboardService.getOfficerDashboard().then((res) => {
+      if (isMounted && res.success && res.welcome) {
+        setDashboardWelcome(res.welcome)
+      }
+    })
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   const handleOpenInvestigation = (complaint, mode = "ai") => {
     setSelectedComplaint(complaint)
@@ -82,11 +108,16 @@ export function OfficerDashboardPage() {
           </div>
 
           <h2 className="text-xl md:text-2xl font-bold text-[#F8FAFC] tracking-tight">
-            {t("officer.headerTitle", "Municipal Investigation & Dispatch Terminal")}
+            {dashboardWelcome || t("officer.headerTitle", "Municipal Investigation & Dispatch Terminal")}
           </h2>
-          <p className="text-xs md:text-sm text-[#A1A1AA] max-w-2xl leading-relaxed">
-            {t("officer.headerDesc", "Investigate citizen grievances, evaluate AI ripple correlations, coordinate multi-agency field crews, and verify resolution evidence.")}
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="text-xs md:text-sm text-[#A1A1AA] max-w-2xl leading-relaxed">
+              {t("officer.headerDesc", "Investigate citizen grievances, evaluate AI ripple correlations, coordinate multi-agency field crews, and verify resolution evidence.")}
+            </p>
+            <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${isLiveApi ? "bg-[#0D2926] text-[#2DD4BF] border-[#0D9488]/30" : "bg-[#1F1608] text-[#FBBF24] border-[#F59E0B]/30"}`}>
+              {isLiveApi ? "Live Queue" : "Demo Data"}
+            </span>
+          </div>
         </div>
 
         {/* Role & Navigation Switches */}

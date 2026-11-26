@@ -20,8 +20,8 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import {
   CITIZEN_CATEGORIES,
   CITIZEN_WARDS,
-  addCitizenComplaint,
 } from "@/data/citizenData"
+import { complaintService } from "@/services/complaintService"
 import { useLanguage } from "@/context/LanguageContext"
 
 const SAMPLE_PHOTOS = [
@@ -115,30 +115,31 @@ export function ComplaintSubmissionForm({ onSuccess, onCancel }) {
     return Object.keys(errs).length === 0
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!validate()) return
 
     setIsSubmitting(true)
 
-    // Simulate realistic client-side processing
-    setTimeout(() => {
-      const created = addCitizenComplaint({
+    try {
+      const res = await complaintService.submitComplaint({
         title,
-        category,
-        ward,
-        locationAddress,
         description,
+        category,
+        latitude: 28.6139,
+        longitude: 77.2090,
+        location_label: `${ward} • ${locationAddress}`,
         photoUrl,
-        priority: category === "Water" || category === "Public Safety" ? "High" : "Medium",
       })
 
-      setIsSubmitting(false)
+      const created = res.complaint
       setSubmittedRecord(created)
       if (onSuccess) {
         onSuccess(created)
       }
-    }, 400)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleResetForm = () => {

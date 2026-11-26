@@ -311,7 +311,7 @@ export async function registerCitizen({ name, email, phone, password }) {
 
   // Attempt real backend registration
   try {
-    const response = await fetch(`${API_BASE}/auth/register`, {
+    const response = await fetch(`${API_BASE}/auth/signup`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react"
 import {
   CheckCircle2,
   Clock,
@@ -20,17 +21,39 @@ import {
 } from "@/components/ui/dialog"
 import { StatusBadge } from "@/components/common/StatusBadge"
 import { Button } from "@/components/ui/button"
+import { complaintService } from "@/services/complaintService"
 import { useLanguage } from "@/context/LanguageContext"
 
 const TIMELINE_STEPS = ["Submitted", "Under Review", "In Progress", "Resolved"]
 
 export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
   const { t, tStatus, tCategory, tWard, tDepartment } = useLanguage()
+  const [liveRecord, setLiveRecord] = useState(complaint)
 
-  if (!complaint) return null
+  useEffect(() => {
+    let isSubscribed = true
+    if (open && complaint?.id) {
+      const publicId = complaint.public_id || complaint.publicId || complaint.id
+      complaintService.trackCitizenComplaint(publicId).then((res) => {
+        if (isSubscribed && res && res.complaint) {
+          setLiveRecord({
+            ...complaint,
+            ...res.complaint,
+            timeline: res.tracking || res.complaint.timeline || complaint.timeline,
+          })
+        }
+      })
+    }
+    return () => {
+      isSubscribed = false
+    }
+  }, [open, complaint])
 
-  const isResolved = complaint.status === "Resolved"
-  const currentStepIndex = TIMELINE_STEPS.indexOf(complaint.status)
+  if (!liveRecord) return null
+
+  const activeComplaint = liveRecord
+  const isResolved = activeComplaint.status === "Resolved"
+  const currentStepIndex = TIMELINE_STEPS.indexOf(activeComplaint.status)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -39,29 +62,34 @@ export function ComplaintDetailModal({ complaint, open, onOpenChange }) {
         <div className="bg-[#080808] text-white p-5 md:p-6 border-b border-[#1A1A1A]">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span className="font-mono text-xs font-semibold text-[#2DD4BF] bg-[#0D2926] px-2.5 py-0.5 rounded-md border border-[#0D9488]/30">
-              {complaint.id}
+              {activeComplaint.id}
             </span>
             <div className="flex items-center gap-2">
               <span className="text-xs text-[#71717A] font-mono">
-                {t("citizen.submittedDateLabel", "Logged:")} {complaint.submittedDate}
+                {t("citizen.submittedDateLabel", "Logged:")} {activeComplaint.submittedDate}
               </span>
-              <StatusBadge status={complaint.status} />
+              <StatusBadge status={activeComplaint.status} />
+              {activeComplaint.isLiveBackend && (
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#0D2926] text-[#2DD4BF] border border-[#0D9488]/30">
+                  Live Track
+                </span>
+              )}
             </div>
           </div>
 
           <DialogTitle className="text-lg md:text-xl font-bold tracking-tight text-[#F8FAFC] leading-snug">
-            {complaint.title}
+            {activeComplaint.title}
           </DialogTitle>
 
           <div className="flex flex-wrap items-center gap-3 mt-2.5 text-xs text-[#A1A1AA]">
             <span className="flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-[#14B8A6]" />
-              {tCategory(complaint.category)}
+              {tCategory(activeComplaint.category)}
             </span>
             <span>•</span>
             <span className="flex items-center gap-1 font-mono">
               <MapPin className="size-3.5 text-[#71717A]" />
-              {tWard(complaint.ward)}
+              {tWard(activeComplaint.ward)}
             </span>
           </div>
         </div>
